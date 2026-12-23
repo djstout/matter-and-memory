@@ -1,6 +1,6 @@
 <!-- Page 7 -->
 
-This translation of Monsieur Bergson’s Matière
+THIS translation of Monsieur Bergson’s Matière
 et Mémoire has been made from the fifth edition
 of 1908, and has had the great advantage of
 being revised in proof by the author. Monsieur
@@ -132,7 +132,7 @@ and of our understanding. The criticism of
 Kant, on this point at least, would have been
 unnecessary; the human mind, in this direction at
 least, would not have been led to limit its own
-range “; metaphysics would not have been sacrificed
+range ‘; metaphysics would not have been sacrificed
 to physics, if philosophy had been content to leave
 matter half way between the place to which
 Descartes had driven it and that to which Berkeley
@@ -155,7 +155,7 @@ inexplicable fact, and those which speak vaguely
 of the body as an instrument of the soul, there
 remains hardly any other conception of the psycho-
 physiological relation than the hypothesis of
-‘epiphenomenalism’ or that of ‘parallelism,’ which
+‘epiphenomenalism’ or that of’ parallelism,’ which
 in practice—I mean in the interpretation of par-
 ticular facts—both end in the same conclusions.
 
@@ -388,7 +388,7 @@ they create fictitious problems, and that meta-
 physics must begin by dispersing this artificial
 obscurity.
 H. BERGSON.
-PARIS,
+Paris,
 October, 1910.
 
 ---
@@ -511,7 +511,7 @@ you destroy at the same time the brain and the
 cerebral disturbance which are parts of it. Sup-
 pose, on the contrary, that these two images, the
 brain and the cerebral disturbance, vanish: ex
-hyftothesi you efface only these, that is to say very
+hypothesi you efface only these, that is to say very
 little, an insignificant detail from an immense
 picture. The picture in its totality, that is to say
 the whole universe, remains. To make of the
@@ -658,9 +658,9 @@ image, my body.
 Let us go more deeply into this reference.
 I consider my body, with its centripetal and cen-
 is trifugal nerves, with its nerve centres.
-wi? hemotor ‘know that external objects make in
-Sth’ conscious * ne afferent nerves a disturbance which
-perception, passes onward to the centres, that
+I know that external objects make in
+the afferent nerves a disturbance which
+passes onward to the centres, that
 the centres are the theatre of very varied molecular
 movements, and that these movements depend
 on the nature and position of the objects. Change
@@ -978,7 +978,7 @@ first place, erects it into an absolute, and
 holds science to be a symbolic expression of
 real. But, for both parties, to perceive means
 to know.
-it is just this postulate that we dispute.
+Now it is just this postulate that we dispute.
 the most superficial examination of the
 of the nervous system in the animal
 gives it the lie. And it is not possible
@@ -988,7 +988,6 @@ relation.
 we follow, step by step, the progress of
 perception from the monera to the higher
 vertebrates, we find that living matter,
-facts; b
 even as a simple mass of protoplasm, is
 already irritable and contractile, that
 it is open to the influence of external
@@ -1200,7 +1199,7 @@ this law: perception is master of space in the exact
 measure in which action is master of time.
 But why does this relation of the organism to
 more or less distant objects take the particular form
-° f conscious perception? We have
+of conscious perception? We have
 examined what takes place in the or-
 ganized body, we have seen movements
 transmitted or inhibited, metamor-
@@ -1638,12 +1637,11 @@ these movements could affect, conscious per-
 ception and cerebral movement are in strict corre-
 spondence. The reciprocal dependence of these
 two terms is therefore simply due to the fact that
-both are functions of a third, whichis the indeter-
+both are functions of a third, which is the indeter-
 mination of the will.
 Take, for example, a luminous point P, of which
 the rays impinge on the different parts
 a, b, c, of the retina. At this point P
-in it-i r
 science localizes vibrations of a cer-
 tain amplitude and duration. At the
 
@@ -2001,7 +1999,7 @@ education. Neither sight nor touch is able at
 the outset to localize impressions. A
 series of comparisons and inductions is
 necessary, whereby we gradually co-
-ordinate one impression with another,
+ordinate one impression with another.
 Hence philosophers may jump to the
 belief that sensations are in their essence inexten-
 sive, and that they constitute extensity by their
@@ -2696,8 +2694,7 @@ We will return, for the sake of simplicity, to
 
 the sense of sight, which we chose as our example.
 Psychology has accustomed us to assume
-the elementary sensations corresponding:
-tionsand. J. \ &
+the elementary sensations corresponding
 to the impressions received by the rods
 and cones of the retina. With these
 sensations it goes on to reconstitute
@@ -2891,9 +2888,8 @@ We assert, at the outset, that if there be memory,
 that is, the survival of past images, these images
 must constantly mingle with our percep-
 tion of the present, and may even take its
-in.. n...
 place. For if they have survived it is with
-a view to utility: at every moment they
+a view to utility; at every moment they
 complete our present experience, enrich-
 ing it with experience already acquired; and, as the
 latter is ever increasing, it must end by covering up
@@ -3301,7 +3297,6 @@ alone; just because they are at the point of con-
 tact between consciousness and matter, and
 because even the adversaries of materialism have
 no objection to treating the brain as a storehouse
-G
 
 ---
 
@@ -3346,7 +3341,7 @@ But we must present this same idea in yet a
 third form, so as to make it quite clear why the
 problem of memory is in our eyes a
 privileged problem. From our analysis
-0 * Pure Perception issue two conclu-
+of pure perception issue two conclu-
 sions which are in some sort divergent,
 one of them going beyond psychology in the
 direction of psycho-physiology, and the other in
@@ -3448,7 +3443,7 @@ of the relation of spirit with matter.
 CHAPTER II
 OF THE RECOGNITION OF IMAGES. MEMORY AND
 THE BRAIN.
-We pass now to the consideration of the conse-
+WE pass now to the consideration of the conse-
 quences for the theory of memory, which might
 ensue from the acceptance of the prin-
 ciples we have laid down. We have
@@ -3743,12 +3738,10 @@ him on to action and to life.
 When psychologists talk of recollection as of a
 fold in a material, as of an impress graven deeper
 by repetition, they forget that the im-
-trii6.. _.
 mense majority of our memories bear
 upon events and details of our life of
 which the essence is to have a date,
 and consequently to be incapable of
-. a j on _ • i _-i _
 being repeated. The memories which
 we acquire voluntarily by repetition are rare
 and exceptional. On the contrary, the record-
@@ -3802,8 +3795,7 @@ It is true that the example of a lesson learnt
 by heart is to some extent artificial. Yet our
 whole life is passed among a limited
 number of objects, which pass more or
-less often before our eyes: each ot
-...,-,
+less often before our eyes: each of
 them, as it is perceived, provokes on
 our part movements, at least nascent,
 whereby we adapt ourselves to it. These
@@ -3971,7 +3963,7 @@ observer, the basis was a Gesammtvorstellung, a
 sort of all-embracing complex idea in which the
 parts have an indefinitely felt unity / 3
 1 See, on the subject of this sense of error, the article by
-Müller and Schumann, Experimented Beitràge zur Untersu-
+Müller and Schumann, Experimentelle Beiträge zur Untersu-
 chung des Geddcthtnisses (Zeitschr. f. Psych, u. Phys. der
 Sinnesorgane (Dec., 1893, p. 305).
 2 W. G. Smith, The Relation of Attention to Memory. (Mind,
@@ -4006,7 +3998,7 @@ abruptly, unable to go on, as though the movements of
 articulation had inhibited memory. See, on the subject
 of dyslexie: Berlin, Eine besondere Art der Wortblindheit
 (Dyslexie), Wiesbaden, 1887, and Sommer, Die Dyslexie
-dis functionelle Stôrung (Arch. /. Psychiatrie, 1893). We may
+als functionelle Störung (Arch. f. Psychiatrie, 1893). We may
 also compare with these phenomena the remarkable cases
 of word deafness in which the patient understands the
 speech of others, but no longer understands his own. (See
@@ -4071,7 +4063,7 @@ extreme forms of memory in their pure state.
 Now we may say at once that it is because
 philosophers have concerned themselves only with
 the intermediate and, so to speak, impure forms
-* nat tneY have misunderstood the true
+that they have misunderstood the true
 nature of memory. Instead of dis-
 sociating the two elements, memory-
 image and movement, in order to dis-
@@ -4157,7 +4149,7 @@ resembles it. 2 Let A be the first perception;
 by experiments, in Lehmann’s articles, Ueber Wieder-
 erkennen (Philos. Studien Wundt, vol. v, p. 96 et seq., and
 vol. vii, p. 169 et seq.).
-2 Pillon, La formation des idees abstraites et generates (Crit.
+2 Pillon, La formation des idées abstraites et générales (Crit.
 
 ---
 
@@ -4264,7 +4256,7 @@ it when it is shown to them. The retention, even
 the conscious retention, of a visual memory is,
 1 Die Seelenblindheit als Herderscheinung, Wiesbaden,
 1887, p. 56.
-2 Ein Beitrag zur Kenntniss der Seelenblindheit (Arch. /.
+2 Ein Beitrag zur Kenntniss der Seelenblindheit (Arch. f.
 Psychiatrie, vol. xxiv, 1892.
 3 Ein Fall von Seelenblindheit (Arch. /. Psychiatrie, 1889).
 
@@ -4307,12 +4299,12 @@ isolée de la vision mentale (Progrès Médical, July 21, 1883).
 
 <!-- Page 132 -->
 
-consists in action and not in representation,
+consists in action and not in representation.
 For instance, I take a walk in a town
 seen then for the first time. At every
 street corner I hesitate, uncertain where
-am & om &-J am in doubt; and I
-mean by this * nat alternatives are offered
+I am going. I am in doubt; and I
+mean by this that alternatives are offered
 to my body, that my movement as a
 whole is discontinuous, that there is nothing in one
 attitude which foretells and prepares future atti-
@@ -4430,10 +4422,10 @@ add that in most cases there is something else besides.
 For, while motor apparatus are built up under
 the influence of perceptions that are analysed
 with increasing precision by the body,
-our Past psychical life is there: it
+our past psychical life is there: it
 survives—as we shall try to prove—
 with all the detail of its events local-
-jzed in time Always inhibited by
+ized in time. Always inhibited by
 the practical and useful consciousness of the
 present moment, that is to say, by the sensori-
 motor equilibrium of a nervous system con-
@@ -4632,8 +4624,8 @@ III.—Gradual passage of recollections into move-
 <!-- Page 141 -->
 
 ments. Recognition and attention.—Here we come
-to the essential point of our discussion,
-^ n those cases where recognition is
+to the essential point of our discussion.
+In those cases where recognition is
 attentive, i. e. where memory-images
 are regularly united with the present
 perception, is it the perception which
@@ -4694,11 +4686,11 @@ resolve itself into a certain magnifying
 of the intellectual state. 1 But, on the
 other hand, consciousness testifies to an
 irreducible difference of form between
-1 Marillier, Remarques sur le mécanisme de V attention
+1 Marillier, Remarques sur le mécanisme de l ‘attention
 (Revue Philosophique, 1889, vol. xxvii).—Cf. Ward, art.
 Psychology in the Encyclopaedia Britannica; and Bradley,
 Is there a Special Activity of Attention? (Mind, 1886, vol. xi,
-P-305-)
+р. 305.)
 
 ---
 
@@ -4711,7 +4703,7 @@ a certain attitude adopted by the intellect. But
 just here begins the difficulty, for the idea of
 an intellectual attitude is not a clear idea. Psy-
 chologists will here speak of a ‘concentration of
-the mind / 1 or again of an’ apperceptive ‘a
+the mind / 1 or again of an’ apperceptive’ 2
 effort to bring perception into the field of distinct
 intelligence. Some of them, materializing this
 idea, will suppose a higher tension of cerebral
@@ -4734,7 +4726,7 @@ vol. iii, p. 331 et seq.
 Les processus nerveux dans V attention (Revue Philosophique,
 vol. xxxiii, p. 360 et seq.).
 4 W. James, Principles of Psychology, vol. i, p. 441.
-5 Psychologie de l’ attention, Paris / 1889.
+6 Psychologie de I ‘attention, Paris, 1889.
 6 Marillier, op. cit. Cf. J. Sully, The Psycho-physical
 Process in Attention (Brain, 1890, p. 154).
 
@@ -4751,10 +4743,8 @@ ments of voluntary attention are mainly move-
 ments of arrest, we still have to explain the accom-
 panying work of the mind, that is to say, the
 mysterious operation by which the same
-side...,-, j
 organ, perceiving in the same surround-
 ings the same object, discovers in it
-memory-.-, c, i • t-> j.
 a growing number of things. But we
 may go farther, and maintain that the
 phenomena of inhibition are merely a
@@ -4773,7 +4763,7 @@ perceived. With these movements the positive,
 no longer merely negative, work of attention
 begins. It is continued by memories.
 For, while external perception provokes on our
-1 N. Lange, Beitr. zur Théorie der Sinnlichen Aufmerk-
+1 N. Lange, Beitr. zur Theorie der Sinnlichen Aufmerk-
 samkeit (Philos. Studien, Wundt, vol. vii, pp. 390-422).
 
 ---
@@ -4871,7 +4861,7 @@ it, and others, finally, which are only more or
 less distantly akin to it. All these go out to
 meet the perception, and, feeding on its substance,
 acquire sufficient vigour and life to abide with it
-in space. The experiments of Miinsterberg1 and
+in space. The experiments of Münsterberg1 and
 of Külpe 2 leave no doubt as to this latter point:
 any memory-image that is capable of interpreting
 our actual perception inserts itself so thoroughly
@@ -4917,7 +4907,7 @@ return to it. We maintain, on the contrary.
 Klinische Medicin, 1893).—Cf. McKeen Cattell, Ueber die
 Zeit der Erkennung von Schriftzeichen (Philos. Studien, 1885-
 86).
-1 Ueber Aphasie und ihre Beziehungen zur W ahrnehmungen
+1 Ueber Aphasie und ihre Beziehungen zur Wahrnehmungen
 (Arch. f. Psychiatrie, 1885, vol. xvi).
 
 ---
@@ -5187,7 +5177,7 @@ tory recognition of words: first, an automatic
 sensori-motor process; secondly, an active and,
 so to speak, excentric projection of memory-
 images.
-I. I listen to two people speaking in a language
+1. I listen to two people speaking in a language
 which is unknown to me. Do I therefore hear
 them talk? The vibrations which
 reach my ears are the same as those
@@ -5329,7 +5319,7 @@ break the continuity of the mass of sound. But we
 have now to point out in what this
 accompaniment consists. Is it speech
 itself, repeated internally? If this were
-so > tne cnild would be able to repeat all
+so, the child would be able to repeat all
 the words that its ear can distinguish;
 and we ourselves should only need to understand
 a foreign language to be able to pronounce it
@@ -5458,8 +5448,8 @@ p. 102).
 London, 1861, p. 505.
 5 Kussmaul, Die Störungen der Sprache, Leipzig. 1877, PP-
 55 et seq.
-6 Amaud, Contribution à V étude clinique de la surdité verbale
-(Arch, de neurologie, 1886, p. 192).—Spamer, Ueber Asymbolie
+6 Amaud, Contribution à l ‘étude clinique de la surdité verbale
+(Arch. de neurologie, 1886, p. 192).—Spamer, Ueber Asymbolie
 (Arch. f. Psychiatrie, vol. vi, pp. 507 and 524).
 
 ---
@@ -5561,12 +5551,12 @@ automatic tendency is not without (as we said
 above) a certain elementary mental effort: how
 otherwise could we identify with each other,
 and consequently follow with the same diagram,
-1 Bernard, De V Aphasie. Paris, 1889, p. 143.
+1 Bernard, De l’ Aphasie. Paris, 1889, p. 143.
 2 Ballet, Le langage intérieur. Paris, 1888, p. 85.
 3 See the three cases cited by Arnaud in the Archives de
-neurologie, 1886, p. 366 et seq. (Contrib. clinique à l’ étude de la
+neurologie, 1886, p. 366 et seq. (Contrib. clinique à l ‘étude de la
 surdité verbale, 2 ° article).—Cf. Schmidt’s case, Gehörs-und
-Sprachstörung in Folge von Apoplexie (Allg. Zeitschriften /.
+Sprachstörung in Folge von Apoplexie (Allg. Zeitschriften f.
 Psychiatrie, 1871, vol. xxvii, p. 304).
 4 Strieker, Studien iiber die Sprachvorstellung. Vienna, 1880.
 
@@ -5589,7 +5579,7 @@ from movements we pass to memories. We have
 said that attentive recognition is a kind
 ° f circuit, in which the external object
 yields to us deeper and deeper parts
-° f itself, as our memory adopts a
+of itself, as our memory adopts a
 correspondingly higher degree of tension
 in order to project recollections towards
 it. In the particular case we are now considering,
@@ -5652,7 +5642,7 @@ object with well-defined outlines; for
 the same word pronounced by different
 voices, or by the same voice on different
 notes, gives a different sound. So, if
-You adopt the hypothesis of which we
+you adopt the hypothesis of which we
 have been speaking, you must assume
 that there are as many auditory images
 of the same word as there are pitches of
@@ -5721,8 +5711,7 @@ Now, if memories are really deposited in the
 cortical cells, we should find in sensory aphasia,
 for instance, the irreparable loss of
 certain determined words, the integral
-the..-,,-r %,.
-conservation 01 others. But, as a mat-
+conservation of others. But, as a mat-
 ter of fact, things happen quite differ-
 ently. Sometimes it is the whole set
 of memories that disappears, the faculty of
@@ -5801,7 +5790,7 @@ tween these phenomena and that dividing of
 the self of which instances have been described
 by Pierre Janet: 1 some of them bear a remark-
 able resemblance to the ‘negative hallucinations,’
-and suggestions with point de replre, induced by
+and suggestions with point de repère, induced by
 hypnotizers. 2—Entirely different are the aphasias
 of the second kind, which are indeed the true
 aphasias. These are due, as we shall try to
@@ -5858,7 +5847,7 @@ that, having retained the initial of a forgotten
 name, we recover the name by repeating the
 1 Wundt, Grundziige der physiologische Psychologie.
 Leipzig, 1903, vol i, 314-315.
-2 Bernard, De Vaphasie. Paris, 1889, pp. 171 and 174.
+2 Bernard, De l ‘aphasie. Paris, 1889, pp. 171 and 174.
 
 ---
 
@@ -5894,7 +5883,7 @@ But psychologists may be unwilling to explain
 1 Graves cites the case of a patient who had forgotten all
 names but remembered their initial, and by that means was
 able to recover them (quoted by Bernard, De l’ aphasie,
-P-179)-
+p. 179).
 
 ---
 
@@ -5977,7 +5966,7 @@ impunity, either, can we congeal into distinct and
 independent things the fluidity of a continuous
 undivided process. This symbolism may indeed
 suffice as long as it is strictly limited to the facts
-which jhave served to invent it: but each new
+which have served to invent it: but each new
 fact will force us to complicate our diagram, to in-
 sert new stations along the line of the movement;
 and yet all these stations laid side by side will
@@ -6039,7 +6028,7 @@ choses (Revue de Médecine, 1885).
 Archiv. fur Klinische Medecin, 1880).—Magnan had already
 opened the way, as Skwortzoff’s diagram indicates, De
 la cécité des mots (Th. de Med., 1881, pi. i).
-3 Moeli, Ueber Aphasie bei Wahrnehmung der Gegenstànde
+3 Moeli, Ueber Aphasie bei Wahrnehmung der Gegenstände
 durch das Gesicht (Berliner Klinische Wochenschrift, 28 Apr.,
 1890).
 4 Freud, Zur Auffassung der Aphasien. Leipzig, 1891.
@@ -6109,8 +6098,7 @@ and thought is a movement.
 It is vain, therefore, to treat memory-images
 and ideas as ready-made things, and then assign
 to them an abiding place in problemati-
-ca] centres. Nor is it of any avail to
-brain J
+cal centres. Nor is it of any avail to
 disguise the hypothesis under the cover
 of a language borrowed from anatomy
 and physiology; it is nothing but the
@@ -6189,7 +6177,6 @@ article, The Sensory Side of Aphasia (Brain, 1893, p. 501).—
 Several authors, however, limit to the first convolution the
 lesion corresponding to the loss of verbal auditory images.
 See, in particular, Ballet, Le langage intérieur, p. 153.
-M
 
 ---
 
@@ -6291,7 +6278,7 @@ action bears in each case a distinct form, the very form of
 that ‘virtual object’ which tends to actualize itself by
 successive stages. Hence an important difference in our
 understanding of the office of the centres. Wundt is led to
-assume: ist, a general organ of apperception, occupying
+assume: 1st, a general organ of apperception, occupying
 the frontal lobe; 2ndly, particular centres which, though
 most likely incapable of storing images, retain nevertheless
 a tendency or a disposition to reproduce them. Our con-
@@ -6301,7 +6288,7 @@ of apperception can exist; but that there are merely, in that
 substance, organs of virtual perception, influenced by the
 intention of the memory, as there are at the periphery organs
 of real perception, influenced by the action of the object. (See
-Grundziige der physiologische Psychologic, vol. i, pp. 320-327.)
+Grundzüge der physiologische Psychologie, vol. i, pp. 320-327.)
 
 ---
 
@@ -6311,7 +6298,6 @@ fy the argument, that stimuli from without give
 birth, either in the cortex or in other
 cerebral centres, to elementary sensa-
 tions. In fact, every perception includes
-played.-,,-,-, f-,..
 a considerable number of such sensations,
 all co-existing and arranged in a deter-
 mined order. Whence comes this order,
@@ -6478,13 +6464,12 @@ is never a mere contact of the mind with the
 object present; it is
 impregnated with
 memory-images
-Pure memory Memory ima ^ e Perception which Complete it aS
-i ■ i; > ‘* r
-a b o c d they interpret it. The
+which complete it as
+they interpret it. The
 memory-image, in its
 turn, partakes of the
-‘pure memory /
-Fig. 2. \... J
+‘pure memory,’
+FIG. 2.
 which it begins to
 materialize, and of the perception in which it tends
 to embody itself: regarded from the latter point of
@@ -6741,9 +6726,9 @@ it in action. Whence I conclude that my present
 consists in a joint system of sensations and
 movements. My present is, in its essence, sensori-
 present This is to say that my present con-
-s ^ s ^ s m * ne consciousness that I have
+sists in the consciousness that I have
 of my body. Having extension in space,
-mY body experiences sensations and at
+my body experiences sensations and at
 the same time executes movements.
 N
 
@@ -6795,7 +6780,6 @@ The reason lies simply in the fact that philoso-
 phers insist on regarding the difference between
 actual sensations and pure memory as a
 mere difference in degree, and not in kind.
-T • j _ t _ j-rr • j * 1
 In our view the difference is radical.
 My actual sensations occupy definite por-
 tions of the surface of my body; pure
@@ -6877,7 +6861,6 @@ preserved in a latent state. Without
 as yet going to the heart of the matter,
 we will confine ourselves to the remark
 that our unwillingness to conceive un-
-unconscious.. 7 * 7
 conscious psychical states is due, above
 all, to the fact that we hold consciousness to
 be the essential property of psychical states:
@@ -6936,8 +6919,7 @@ exist when we cease to perceive them.
 We must insist on this last point, for here we
 have the central difficulty, and the source of the
 ambiguities which surround the problem
-of the unconscious. 1 he idea of an un-
-gen-..,...,,
+of the unconscious. The idea of an un ~
 conscious representation is clear, despite
 current prejudice; we may even say
 that we make constant use of it, and
@@ -7031,12 +7013,10 @@ distinction.
 We have shown that the objects which sur-
 round us represent, in varying degrees, an action
 which we can accomplish upon things,
-existence.... r,
-or which we must experience irom them.
+or which we must experience from them.
 The date of fulfilment of this possible
 action is indicated by the greater or
 less remoteness of the corresponding ob-
-, 1, 1 ‘
 ject, so that distance in space mea-
 sures the proximity of a threat or of
 
@@ -7214,8 +7194,7 @@ in varying proportions, it prefers to
 dissociate them, and thus attribute
 to external objects on the one hand, and
 to internal states on the other, two radi-
-by ‘
-ca ^ y different modes of existence, each
+cally different modes of existence, each
 characterized by the exclusive presence of
 the condition which should be regarded
 as merely preponderating. Then the existence of
@@ -7250,7 +7229,7 @@ for the sake of action, the real order of things,
 we are so strongly obsessed by images
 drawn from space, that we cannot hin-
 der ourselves from asking where mem-
-0I “ies are stored up. We understand
+ories are stored up. We understand
 that physico-chemical phenomena take
 place in the brain, that the brain is in the body,
 the body in the air which surrounds it, etc.;
@@ -7749,7 +7728,6 @@ sentation of general ideas is a refinement
 of the intellect. The full conception
 of genera is no doubt proper to human
 thought; it demands an effort of reflex-
-. 11 * 1 r
 ion, by which we expunge from a repre-
 sentation the details of time and place. But the re-
 flexion on these details—a reflexion without which
@@ -7789,7 +7767,7 @@ perienced as forces, (we do not go so far as to
 say, thought as qualities or genera) are the sole
 immediate data of its external perception. On this
 background of generality or of resem-
-Glance the animal’s memory may show
+blance the animal’s memory may show
 up contrasts from which will issue dif-
 ferentiations; it will then distinguish
 one countryside from another, one field
@@ -7846,7 +7824,7 @@ Consider, indeed, the purpose and function
 of our nervous system as far as we can infer
 them from its structure. We see a great
 variety of mechanisms of perception,
-a ^ bound, through the intermediary
+all bound, through the intermediary
 of the centres, to the same motor
 apparatus. Sensation is unstable; it
 can take the most varied shades; the motor
@@ -8080,7 +8058,7 @@ themselves. For why should an image which is,
 by hypothesis, self-sufficient, seek to accrue to
 itself others either similar or given in contiguity
 with it? The truth is that this independent
-image is a late and artificial product of the mind-
+image is a late and artificial product of the mind.
 In fact, we perceive the resemblance before we per-
 ceive the individuals which resemble each other;
 and, in an aggregate of contiguous parts, we per-
@@ -8107,8 +8085,8 @@ But here we discover the radical vice of associa-
 tionism. Given a present perception which forms
 by turns, with different recollections,
 several associations one after another,
-there are two ways, as we said, of COn-
-cervmg tne mechanism of this associa-
+there are two ways, as we said, of con-
+ceiving the mechanism of this associa-
 tion. We may suppose that the percep-
 tion remains identical with itself, a true psychical
 atom which gathers to itself others just as these
@@ -8170,9 +8148,9 @@ spond to all the possible degrees of so-called con-
 tiguity and resemblance.
 Let us, for a moment, suppose our psychical
 life reduced to sensori-motor functions alone.
-^ n other words, suppose ourselves placed
+In other words, suppose ourselves placed
 in the diagrammatic figure on page 211
-a * * ne Pom ^ S, which corresponds to the
+at the point S, which corresponds to the
 greatest possible simplification of our
 mental life. In this state every perception
 spontaneously prolongs itself into appropriate
@@ -8248,11 +8226,9 @@ choice, and in S an inevitable deed.
 But these are only two extreme limits, at
 which the psychologist must place himself alter-
 nately for convenience of study, and
-normal,.,,.. i-1 •
 which are really never reached in prac-
 tice. There is not, in man at least, a
-extremes,.
-purely senson-motor state, any more
+purely sensori-motor state, any more
 than there is in him an imaginative
 life without some slight activity be-
 neath it. Our psychical life, as we have said,
@@ -8549,7 +8525,7 @@ itself from life. Dreams and insanity appear to
 be little else than this.
 and We were speaking just now of the
 recent hypothesis which attributes
-sleeP to an interruption of the soli-
+sleep to an interruption of the soli-
 darity among the neurons. Even if
 we do not accept this hypothesis
 (which is, however, confirmed by some
@@ -8602,7 +8578,7 @@ tion to lose contact with reality. If we read the
 descriptions given by some mad patients of the
 beginning of their malady, we find that they often
 feel a sensation of strangeness, or, as they say,
-of ‘unreality / as if the things they perceived
+of ‘unreality,’ as if the things they perceived
 had for them lost solidity and relief. 1 If our
 analyses are correct, the concrete feeling that
 we have of present reality consists, in fact, of
@@ -8675,10 +8651,9 @@ the mechanical form of cerebral deposits, that the
 loss or decrease of memory consists in
 their more or less complete destruction,
 that the heightening of memory and hal-
-...,.
-lucniation consists, on the contrary, in
+lucination consists, on the contrary, in
 an excess of their activity, is not, then,
-borne out either by reasoning or by facts,
+borne out either by reasoning or by facts.
 The truth is that there is one case, and
 one only, in which observation would
 seem at first to suggest this view: we
@@ -8812,7 +8787,6 @@ soul and body. It comes before us clearly and
 with urgency, because we make a profound
 distinction between matter and spirit.
 And we cannot regard it as insoluble,
-and 0 ‘
 since we define spirit and matter by
 positive characters, and not by nega-
 tions. It is in very truth within matter
@@ -8889,7 +8863,6 @@ we place the perceived images of things
 outside the image of our body, and
 thus replace perception within the things
 themselves. But then, our perception
-extension. m r r
 being a part of things, things participate
 nature of our perception. Material ex-
 not, cannot any longer be, that compo-
@@ -9219,7 +9192,7 @@ gives me the inward feeling of a single fact,
 for in A was rest, in B there is again rest, and
 between A and B is placed an indivisible or at
 least an undivided act, the passage from rest to
-res * > which is movement itself. But
+rest, which is movement itself. But
 my sight perceives the movement in
 the form of a line AB which is traversed,
 and this line, like all space, may be
@@ -9433,7 +9406,7 @@ outrun the tortoise, the contention is that we
 may disarticulate as we will the movement of
 Achilles and, as we will also, the movement of the
 tortoise: thus reconstructing both in an arbi-
-trary ^ way, according to a law of our own which
+trary way, according to a law of our own which
 may be incompatible with the real conditions
 of mobility. The same fallacy appears, yet
 more evident, in the third argument (the Arrow)
@@ -9580,7 +9553,7 @@ have to make diversity of place into
 an absolute difference, and distinguish
 absolute positions in an absolute space.
 Newton 2 went as far as this, followed
-moreover by Euler * and by others.
+moreover by Euler3 and by others.
 But can this be imagined, or even conceived?
 A place could be absolutely distinguished from
 another place only by its quality or by its rela-
@@ -9693,11 +9666,11 @@ bodies with absolutely determined outlines is an
 artificial division.
 A body, that is, an independent material object,
 presents itself at first to us as a system of qualities
-of m wmcn resistance and colour—the data
+in which resistance and colour—the data
 of sight and touch—occupy the centre,
-au < the rest being, as it were, suspended
+all the rest being, as it were, suspended
 from them. On the other hand, the
-data ° f sight and touch are those which
+data of sight and touch are those which
 most obviously have extension in space,
 and the essential character of space is
 continuity. There are intervals of silence between
@@ -10111,8 +10084,7 @@ the relation between quantity and quality in any
 other way. To believe in realities, dis-
 tinct from that which is perceived, is
 above all to recognize that the order
-than °
-° f our perceptions depends on them
+of our perceptions depends on them
 and not on us. There must be, then,
 within the perceptions which fill a
 given moment, the reason of what will
@@ -10293,7 +10265,7 @@ universe is not essentially different or
 distinct from the representation which
 we have of it. In one sense, my per-
 ception is indeed truly within me, since
-contracts into a single moment of my duration
+it contracts into a single moment of my duration
 that which, taken in itself, spreads over an
 incalculable number of moments. But, if you
 abolish my consciousness, the material universe
@@ -10362,8 +10334,8 @@ from tree, stone from stone, is an indisputable
 fact; for each of these beings, each of these
 things, has characteristic properties and
 obeys a determined law of evolution.
-But tne separation between a thing and
-^ s environment cannot be absolutely
+But the separation between a thing and
+its environment cannot be absolutely
 definite and clear cut; there is a passage
 by insensible gradations from the one to
 the other: the close solidarity which binds
@@ -10649,7 +10621,7 @@ this image to sum up in it the whole of percep-
 
 tion? And then, as we have also shown, 1
 how could a surface be perceived as a surface
-otherwise than ^ in a space that has recovered
+otherwise than in a space that has recovered
 its three dimensions? Berkeley, at least, carried
 out his theory to its conclusion; he denied to
 sight any perception of extensity. But the ob-
@@ -10757,7 +10729,6 @@ Contemporary psychology is more and more
 
 impressed with the idea that all our sensations
 are in some degree extensive. It is
-psychology.. °
 maintained, not without an appearance
 of reason, that there is no sensation
 without extensity 1 or without a feel-
@@ -10778,7 +10749,7 @@ extensity, that is to say the diversity of
 sensible qualities, is not within space;
 rather is it space that we thrust into
 extensity. Space is not a ground on which
-totece “real niotion is posited; rather is it real
+real motion is posited; rather is it real
 motion that deposits space beneath it-
 self. But our imagination, which is preoccu-
 1 Ward, Article Psychology in the Encycl. Britannica.
@@ -10788,7 +10759,6 @@ this opinion to Kant, since The Transcendental Æsthetic allows
 no difference between the data of the different senses as far
 as their extension in space is concerned. But it must not be
 forgotten that the point of view of the Critique is other than
-U
 
 ---
 
@@ -10876,7 +10846,7 @@ plurality of moments into each other, contract-
 ing them into a single intuition.
 Consciousness and matter, body and soul, were
 thus seen to meet each other in perception. But
-m one asPec ^ this idea remained for us
+in one aspect this idea remained for us
 obscure, because our perception, and con-
 sequently also our consciousness, seemed
 thus to share in the divisibility which is
@@ -11091,10 +11061,10 @@ past should be acted by matter, imagined by mind.
 
 <!-- Page 321 -->
 
-I. The idea that we have disengaged from the
+I. THE idea that we have disengaged from the
 facts and confirmed by reasoning is that our body
 is an instrument of action, and of action
-only-In no degree, in no sense, under
+only. In no degree, in no sense, under
 no aspect, does it serve to prepare, far
 less to explain, a representation. Consider ex-
 ternal perception: there is only a difference of
@@ -11210,7 +11180,7 @@ reciprocal influence, and, by an inevitable conse-
 quence, to sacrifice freedom.
 Now, if we look beneath these three hypo-
 theses, we find that they have a common basis:
-a ^ three regard the elementary opera-
+all three regard the elementary opera-
 tions of the mind, perception and
 memory, as operations of pure know-
 ledge. What they place at the origin
@@ -11338,7 +11308,7 @@ These intermediaries and their strict order thus
 <!-- Page 328 -->
 
 remain obscure, whether, with Mill, we make the
-intermediaries into ‘possible sensations / or,
+intermediaries into ‘possible sensations,’ or,
 with Kant, hold the substructure of the order
 to be the work of an impersonal understand-
 ing. But suppose that my conscious perception
@@ -11353,13 +11323,13 @@ as it is for English idealism, or relative, as it
 is for the Kantian idealism. It is not subjec-
 tive, for it is in things rather than in me. It is
 not relative, because the relation between the
-‘phenomenon’ and the’ thing ‘is not that of
+‘phenomenon’ and the ‘thing’ is not that of
 appearance to reality, but merely that of the part
 to the whole.
 Here we seem to return to realism. But real-
 ism, unless corrected on an essential point, is as
 inacceptable as idealism, and for the
-Same reason. Idealism, we said, cannot
+same reason. Idealism, we said, cannot
 pass from the order manifested in per-
 ception to the order which is successful
 in science, that is to say to reality. Inversely,
@@ -11487,7 +11457,7 @@ to be both qualified and completed in regard to two
 action points. For the so-called ‘pure’ percep-
 tion, which is like a fragment of reality,
 detached just as it is, would belong to a
-memory. being unable to mingle with the percep-
+being unable to mingle with the percep-
 tion of other bodies that of its own body, that is
 to say, its affections; nor with its intuition of
 the actual moment that of other moments, that
@@ -11712,7 +11682,7 @@ We were thus led to follow through its
 windings the progressive movement by which
 past and present come into contact with
 each other, that is to say, the process
-recognition. And we found, in fact, that the
+of recognition. And we found, in fact, that the
 recognition of a present object might be effected
 in two absolutely different ways, but that in
 neither case did the brain act as a reservoir of
@@ -11870,7 +11840,7 @@ it a hold on the present by the materiality which
 it confers upon it: but pure memory is a spiritual
 manifestation. With memory we are in very truth
 in the domain of spirit.
-Association-VIII. It was not our task to ex-
+VIII. It was not our task to ex-
 plore this domain. Placed at the con-
 fluence of mind and matter, desirous
 
@@ -12228,7 +12198,7 @@ alternative is accepted by reality.
 3rd. But if we regard in this way the relations
 of the extended to the inextended, of quality
 to quantity, we shall have less difficulty
-jn comprehending the third and last
+in comprehending the third and last
 opposition, that of freedom and necessity. Abso-
 lute necessity would be represented by a perfect
 equivalence of the successive moments of dura-
