@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the index (pp. 235-237) against the text: for each page an entry cites, look for its heading word on that
+"""Check the index (pp. 333-339) against the text: for each page an entry cites, look for its heading word on that
 page (or on the pages a range or "ff." covers). A miss is worth a look on the scan; it is not always a mistake, since
 an entry can name a matter the page treats without its word.
 
@@ -21,8 +21,8 @@ def fold(s):
 
 def pages():
     t = TEXT.read_text(encoding="utf-8")
-    return {int(n) - 24: fold(b) for n, b in re.findall(r"<!-- Page (\d+) -->\n(.*?)(?=<!-- Page |\Z)", t, re.S)
-            if int(n) >= 25}
+    return {int(n) - 22: fold(b) for n, b in re.findall(r"<!-- Page (\d+) -->\n(.*?)(?=<!-- Page |\Z)", t, re.S)
+            if int(n) >= 23}
 
 
 def main():

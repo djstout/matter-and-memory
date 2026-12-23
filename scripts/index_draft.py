@@ -1,4 +1,4 @@
-"""Draft of the index (PDF 259–261) in reading order, column by column.
+"""Draft of the index (PDF 355–361) in reading order, column by column.
 
 The Archive's hOCR now and then runs a line of the left column on into the right one, so its lines (and the vote's
 text, which follows them) can interleave the columns. Here the hOCR's words are placed by their boxes: each page is
@@ -17,7 +17,7 @@ import reconcile  # noqa: E402
 import text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-INDEX_PAGES = range(259, 262)
+INDEX_PAGES = range(355, 362)
 
 
 def hocr_words(pdf):
