@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check a build: structure, links, footnotes, figures, page markers, and leftovers from the OCR.
 
-    python3 scripts/check_epub.py                     # checks build/The Idea of the Holy.epub
+    python3 scripts/check_epub.py                     # checks build/Matter and Memory.epub
     python3 scripts/check_epub.py --show split_para   # lists the cases of one check
 
 Exits with 1 if anything structural is wrong or any leftover count is above zero.
@@ -17,7 +17,7 @@ from xml.dom import minidom
 
 from PIL import Image
 
-DEFAULT = Path(__file__).resolve().parent.parent / "build" / "The Idea of the Holy.epub"
+DEFAULT = Path(__file__).resolve().parent.parent / "build" / "Matter and Memory.epub"
 
 
 def plain(s):

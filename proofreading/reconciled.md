@@ -971,22 +971,22 @@ it is pure knowledge. The whole dis-
 cussion turns upon the importance to be
 attributed to this knowledge as com-
 pared with scientific knowledge. The
-doctrine starts from the order required by
-and sees in perception only a confused and
+one doctrine starts from the order required by
+science, and sees in perception only a confused and
 provisional science. The other puts perception
-first place, erects it into an absolute, and
-holds science to be a symbolic expression of
-real. But, for both parties, to perceive means
-to know.
+in the first place, erects it into an absolute, and
+then holds science to be a symbolic expression of
+the real. But, for both parties, to perceive means
+above all to know.
 Now it is just this postulate that we dispute.
-the most superficial examination of the
-of the nervous system in the animal
-gives it the lie. And it is not possible
-accept it without profoundly obscuring the
-problem of matter, consciousness, and
-relation.
-we follow, step by step, the progress of
-perception from the monera to the higher
+Even the most superficial examination of the
+structure of the nervous system in the animal
+series gives it the lie. And it is not possible
+to accept it without profoundly obscuring the
+threefold problem of matter, consciousness, and
+their relation.
+For if we follow, step by step, the progress of
+external perception from the monera to the higher
 vertebrates, we find that living matter,
 even as a simple mass of protoplasm, is
 already irritable and contractile, that
@@ -3582,9 +3582,9 @@ in a mechanism which is set in motion
 as a whole by an initial impulse, in a
 closed system of automatic movements
 which succeed each other in the same
-together, take the same length of time.
-memory of each several reading, on the
-the second or the third for instance,
+order and, together, take the same length of time.
+The memory of each several reading, on the
+contrary, the second or the third for instance,
 has none of the marks of a habit.
 Its image was necessarily imprinted
 at once on the memory, since the
@@ -6725,6 +6725,7 @@ must be linked with the sensation, must prolong
 it in action. Whence I conclude that my present
 consists in a joint system of sensations and
 movements. My present is, in its essence, sensori-
+motor.
 present This is to say that my present con-
 sists in the consciousness that I have
 of my body. Having extension in space,
@@ -8228,6 +8229,7 @@ which the psychologist must place himself alter-
 nately for convenience of study, and
 which are really never reached in prac-
 tice. There is not, in man at least, a
+extremes,.
 purely sensori-motor state, any more
 than there is in him an imaginative
 life without some slight activity be-
@@ -8790,15 +8792,16 @@ And we cannot regard it as insoluble,
 since we define spirit and matter by
 positive characters, and not by nega-
 tions. It is in very truth within matter
-perception places us, and it is really into
-that we penetrate by means of memory.
-the other hand, whilst introspection reveals
-the distinction between matter and spirit,
-bears witness to their union. Either,
-analyses are vitiated ab origine, or they
-help us to issue from the difficulties that
-obscurity of this problem, in all doctrines,
-the double antithesis which our under-
+that pure perception places us, and it is really into
+spirit that we penetrate by means of memory.
+But on the other hand, whilst introspection reveals
+to us the distinction between matter and spirit,
+it also bears witness to their union. Either,
+then, our analyses are vitiated ab origine, or they
+must help us to issue from the difficulties that
+they raise.
+The obscurity of this problem, in all doctrines,
+is due to the double antithesis which our under-
 standing establishes between the ex-
 tended and the unextended on the one
 side, between quality and quantity on
@@ -8864,17 +8867,17 @@ outside the image of our body, and
 thus replace perception within the things
 themselves. But then, our perception
 being a part of things, things participate
-nature of our perception. Material ex-
-not, cannot any longer be, that compo-
+in the nature of our perception. Material ex-
+tensity is not, cannot any longer be, that compo-
 site extensity which is considered in geometry;
-resembles rather the undivided exten-
-our own representation. That is to say
-analysis of pure perception allows us to
+it indeed resembles rather the undivided exten-
+sion of our own representation. That is to say
+that the analysis of pure perception allows us to
 foreshadow in the idea of extension the possible
-to each other of the extended and
-unextended.
-our conception of pure memory should
-by a parallel road, to attenuate the second
+approach to each other of the extended and
+the unextended.
+But our conception of pure memory should
+lead us, by a parallel road, to attenuate the second
 opposition, that of quality and quantity.
 For we have radically separated pure
 recollection from the cerebral state
@@ -11454,7 +11457,7 @@ bral state our action already begun.
 
 IV. But this theory of ‘pure perception’ had
 to be both qualified and completed in regard to two
-action points. For the so-called ‘pure’ percep-
+points. For the so-called ‘pure’ percep-
 tion, which is like a fragment of reality,
 detached just as it is, would belong to a
 being unable to mingle with the percep-

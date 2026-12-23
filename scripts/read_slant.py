@@ -19,12 +19,12 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import crops  # noqa: E402
-import index_draft  # noqa: E402
+import reconcile  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "proofreading" / "readings" / "slant"
 SHEARS = (0.15, 0.2, 0.25, 0.3)
-FIRST, LAST = 11, 258
+FIRST, LAST = 7, 354
 
 
 def column_sharpness(img):
@@ -52,7 +52,7 @@ def slant_score(page, box):
 def one(pdf):
     page = crops.page_image(pdf)
     rows = []
-    for (x0, y0, x1, y1), w in index_draft.hocr_words(pdf):
+    for (x0, y0, x1, y1), w in [w for _, ws in reconcile.base_words()[pdf][2] for w in ws]:
         sc = slant_score(page, (x0, y0, x1, y1))
         rows.append(f"{sc:.3f}" if sc else "-")
         rows[-1] += f"\t{x0}\t{y0}\t{x1}\t{y1}\t{w}"

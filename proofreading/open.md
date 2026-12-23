@@ -4,6 +4,7 @@ Each is decided on the scan and recorded in scripts/settled.py as (PDF page, bas
 
 | PDF:line | p. | base (Archive OCR of the scan) | Vision | votes |
 |---|---|---|---|---|
+| 332:2 | 310 | `⏎ points .` | `⏎ points .` | `⏎ points .` 3, `⏎ action points .` 3, `⏎ POints .` 1 |
 | 355:59 | 333 | `⏎ 145 . ⏎` | `⏎ I45 . ⏎` | `⏎ 145 . ⏎` 3, `⏎ 145 - ⏎` 3, `⏎ I45 . ⏎` 1 |
 | 355:70 | 333 | `⏎ ' mechanical` | `⏎ ' mechanical` | `⏎ • mechanical` 4, `⏎ ' mechanical` 3 |
 | 355:73 | 333 | `, 10 1 note` | `, I0I note` | `, 101 note` 3, `, 10 1 note` 2, `, I0I note` 1, `, ror note` 1 |

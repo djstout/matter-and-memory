@@ -53,89 +53,72 @@ OUT = ROOT / "proofreading" / "text.md"
 
 
 def measure(p):
-    """The page's body pitch, and from it: the pitch at or below which a line is in the smaller type; the pitch up to
-    which it is if the reading's size is small too, and that size; the space above the notes (wider than any pitch
-    within the text); and the space above small type at the foot of a page that marks it as notes even with no figure.
-    The front matter is set more open (67), the appendixes closer and in a smaller body type (59)."""
-    pitch, size = (67, 47.5) if p < 24 else (62, 47.5) if p < 207 else (59, 43.5)
-    return {"small": pitch - 6.5, "tie": pitch - 4.5, "tie_size": size, "note_gap": pitch + 3.5, "continued_gap": pitch + 38}
+    """The page's body pitch (about 99 pixels, the same throughout), and from it: the pitch at or below which a line is
+    in the smaller type (the notes and quotations, about 79); the pitch up to which it is if the reading's size is
+    small too, and that size; the space above the notes (wider than any pitch within the text); and the space above
+    small type at the foot of a page that marks it as notes even with no figure."""
+    pitch, size = 99, 76
+    return {"small": pitch - 10, "tie": pitch - 7, "tie_size": size, "note_gap": pitch + 14, "continued_gap": pitch + 60}
 
-VERSE_INDENT = 80      # pixels in from the fitted left edge: verse, or a line set like it
-SHORT = 150            # pixels short of the right edge: a paragraph's last line
-INDENT = 28            # pixels in from the fitted left edge: a paragraph's first line (the indent is about 50)
-FIRST, LAST = 11, 258  # the Foreword to the last page of Appendix XII
-SKIP = {12}            # blank
+VERSE_INDENT = 10 ** 6  # the book has no verse: a line set far in is cut in beside a marginal note or a figure
+CUT_IN = 140           # pixels in from the fitted left edge: a line cut in beside a note or figure
+SHORT = 240            # pixels short of the right edge: a paragraph's last line
+INDENT = 45            # pixels in from the fitted left edge: a paragraph's first line (the indent is about 85)
+FIRST, LAST = 7, 354   # the Translators' Note to the last page of the Summary and Conclusion
+SKIP = {8, 20, 21, 22}  # the Archive's blank leaf, a blank page, the Contents (set from the headings)
 
 # The book's structure, each line checked on the scan: (PDF page, first line, how many lines, what they become).
+# A heading the readings lost (it was taken for a running head) is put in with a count of 0.
 STRUCTURE = [
-    (11, 0, 1, ["# Foreword by the Author"]),
-    (11, 31, 2, ["{signature} RUDOLF OTTO.", "{signature} MARBURG."]),
-    (13, 0, 1, ["# Translator’s Preface"]),
-    (23, 10, 1, ["{break}"]),
-    (23, 34, 2, ["{signature} J. W. H.", "{signature} March 1923."]),
-    (24, 0, 2, ["# Translator’s Note to the Third Impression"]),
-    (24, 30, 1, ["{signature} J. W. H.", "{signature} May 1925."]),
-    (25, 0, 2, ["## Chapter I: The Rational and the Non-Rational"]),
-    (29, 0, 2, ["## Chapter II: ‘Numen’ and the ‘Numinous’"]),
-    (32, 0, 3, ["## Chapter III: The Elements in the ‘Numinous’", "{subtitle} Creature-Feeling"]),
-    (36, 0, 3, ["## Chapter IV: Mysterium Tremendum", "{subtitle} The Analysis of ‘Tremendum’"]),
-    (37, 23, 1, ["### 1. The Element of Awefulness"]),
-    (44, 0, 1, ["### 2. The element of ‘Overpoweringness’ (‘majestas’)"]),
-    (47, 17, 1, ["### 3. The Element of ‘Energy’ or Urgency"]),
-    (49, 12, 1, ["### 4. The ‘Wholly Other’"]),
-    (67, 15, 1, ["### The Law of the Association of Feelings"]),
-    (70, 6, 1, ["### Schematization"]),
-    (49, 0, 4, ["## Chapter V: The Analysis of ‘Mysterium’", "{epigraph} Ein begriffener Gott ist kein Gott.",
-                "{epigraph} ‘A God comprehended is no God.’ (TERSTEEGEN.)"]),
-    (55, 0, 2, ["## Chapter VI: 5. The Element of Fascination"]),
-    (66, 0, 2, ["## Chapter VII: Analogies and Associated Feelings"]),
-    (76, 0, 3, ["## Chapter VIII: The Holy as a Category of Value", "{subtitle} Sin and Atonement"]),
-    (86, 0, 3, ["## Chapter IX: Means of Expression of the Numinous", "### 1. Direct Means"]),
-    (88, 2, 1, ["### 2. Indirect Means"]),
-    (92, 8, 1, ["### 3. Means by which the Numinous is expressed in Art"]),
-    (98, 0, 2, ["## Chapter X: The Numinous in the Old Testament"]),
-    (109, 0, 2, ["## Chapter XI: The Numinous in the New Testament"]),
-    (121, 0, 2, ["## Chapter XII: The Numinous in Luther"]),
-    (137, 0, 2, ["## Chapter XIII: The Two Processes of Development"]),
-    (140, 0, 3, ["## Chapter XIV: The Holy as an a priori Category", "{subtitle} Part I"]),
-    (145, 0, 2, ["## Chapter XV: Its Earliest Manifestations"]),
-    (160, 0, 2, ["## Chapter XVI: The ‘Cruder’ Phases"]),
-    (164, 0, 3, ["## Chapter XVII: The Holy as an a priori Category", "{subtitle} Part II"]),
-    (171, 0, 3, ["## Chapter XVIII: The Manifestations of the ‘Holy’ and the Faculty of ‘Divination’"]),
-    (183, 0, 2, ["## Chapter XIX: Divination in Primitive Christianity"]),
-    (190, 0, 2, ["## Chapter XX: Divination in Christianity To-day"]),
-    (203, 0, 3, ["## Chapter XXI: History and the a priori in Religion: Summary and Conclusion"]),
-    (207, 0, 2, ["## Appendix I: Chrysostom on the Inconceivable in God"]),
-    (217, 16, 1, ["### *The Numinous in Hymn and Liturgy*"]),
-    (218, 25, 2, ["## Appendix III: Original Numinous Sounds"]),
-    (222, 4, 2, ["## Appendix IV: ‘Spirit’ and ‘Soul’ as Numinous Entities"]),
-    (225, 28, 2, ["## Appendix V: The Supra-Personal in the Numinous"]),
-    (233, 0, 3, ["## Appendix VI: The Mystical Element in Luther’s Conception of ‘Faith’"]),
-    (236, 15, 2, ["## Appendix VII: ‘Signs Following’"]),
-    (240, 9, 4, ["## Appendix VIII: Silent Worship", "{epigraph} Still-born Silence, thou that art",
-                 "{epigraph} Flood-gate of the deeper heart."]),
-    (240, 24, 1, ["### I"]),
-    (242, 11, 1, ["### II"]),
-    (245, 0, 2, ["## Appendix IX: A Numinous Experience of John Ruskin"]),
-    (246, 0, 2, ["## Appendix X: The Expression of the Numinous in English 1"]),
-    (250, 0, 3, ["## Appendix XI: The Resurrection as a Spiritual Experience", "### I"]),
-    (251, 26, 1, ["### II"]),
-    (253, 2, 1, ["### III"]),
-    (255, 8, 1, ["### IV"]),
+    (7, 0, 0, ["# Translators’ Note"]),
+    (7, 18, 2, ["{signature} N. M. P.", "{signature} W. S. P."]),
+    (9, 0, 0, ["# Introduction"]),
+    (19, 8, 3, ["{signature} H. BERGSON.", "{signature} Paris, October, 1910."]),
+    (23, 0, 4, ["## Chapter I: Of the Selection of Images for Conscious Presentation. What our Body Means and Does"]),
+    (108, 0, 3, ["## Chapter II: Of the Recognition of Images. Memory and the Brain"]),
+    (192, 0, 3, ["## Chapter III: Of the Survival of Images. Memory and Mind"]),
+    (255, 0, 3, ["## Chapter IV: The Delimiting and Fixing of Images. Perception and Matter. Soul and Body"]),
+    (321, 0, 0, ["## Summary and Conclusion"]),
 ]
-# Passages set by hand from the scan (proofreading/hand.md): PDF page -> (first line, line after the last) replaced
-HAND_LINES = {215: (4, None), 216: (0, None), 217: (0, 16), 257: (25, None), 258: (0, None)}
-# Pages whose notes the space above them does not show: PDF page -> the line the notes begin at. Checked on the scan.
-NOTES_AT = {72: 37, 156: 32}
-# Verse set flush left, its turnovers set in: PDF page -> (first line, last line). Checked on the scan.
-VERSE_AT = {224: (7, 11), 225: (12, 16)}
+# The figures, each cut into the text: PDF page -> its number. Set after the paragraph in which it stands; its printed
+# caption, where the readings have it, is left out (DROP).
+FIGURES = {150: 1, 192: 2, 206: 3, 219: 4, 233: 5}
+DROP = {(192, 16)}
+HAND_LINES = {}
+NOTES_AT = {}
+VERSE_AT = {}
 # Lines that carry on their paragraph though the line above seems to end one, and lines that begin one though their
 # indent reads too small: (PDF page, start of the line). Each checked on the scan.
 CARRY_ON = []
 NEW_PARAGRAPH = []
-GATHERING_MARK = re.compile(r"[A-ZА-Я]{1,2}\s?2?")
+GATHERING_MARK = re.compile(r"[A-Z]{1,2}\s?2?|[A-Z]\s?\d?")
 MARK = r"(?:[*°®•†‡§¶]|\d{1,2})"
 NOTE_START = re.compile(rf"^{MARK}(?:\s+(?=\S)|(?=[A-Z“‘(]))")
+# The marginal notes (proofreading/margin-notes.md, checked on the scan), each set at the line it begins beside
+MARGIN = ROOT / "proofreading" / "margin-notes.md"
+NOTE_OPEN, NOTE_CLOSE = "⟦", "⟧"
+
+
+def margin_notes():
+    """{PDF page: [(top of the note in pixels, text)]}: the checked texts, placed by the found places."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import reconcile
+    texts = {}
+    for line in MARGIN.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\| (\d+) \| \d+ \| (.+) \|$", line)
+        if m:
+            texts.setdefault(int(m.group(1)), []).append(m.group(2))
+    out = {}
+    for p, ts in texts.items():
+        places = sorted(reconcile.note_regions(p))
+        tops = [y0 for y0, *_ in sorted(reconcile.found_notes().get(p, []))]
+        if len(tops) != len(ts) or p in reconcile.NOTE_PLACES:              # a note whose place was set by hand: its region, or each in turn
+            tops = [r[0] for r in places][:len(ts)]
+            if len(tops) < len(ts):
+                raise SystemExit(f"PDF {p}: {len(ts)} notes, {len(tops)} places")
+        H = reconcile.base_words()[p][1]
+        out[p] = [(y * H, t) for y, t in zip(tops, ts)]
+    return out
 
 
 def geometry():
@@ -258,10 +241,16 @@ def classify(p, lines, g, taken):
     for j in range(notes_from, len(rows)):
         flags[j] = True
     out, prev_line, prev_short = {}, "", False
+    raw = [(x[0] - edge(x[1])) if x else 0 for _, _, x in rows]
     for j, (i, l, x) in enumerate(rows):
         kind = "note" if j >= notes_from else "verse" if j in verse else "small" if flags[j] else "body"
-        ind = (x[0] - edge(x[1])) if x else 0
-        short = bool(x) and right - x[2] > SHORT
+        ind = raw[j]
+        if ind > CUT_IN:        # cut in: measured from the other lines cut in beside the same note or figure
+            near = [raw[k] for k in range(max(0, j - 4), min(len(rows), j + 5)) if k != j and raw[k] > CUT_IN]
+            ind = ind - min(near) if near and ind - min(near) > 0 else 0
+        # a line cut short by a figure at its right is not a paragraph's last line unless the next line runs full
+        nxt = rows[j + 1][2] if j + 1 < len(rows) else None
+        short = bool(x) and right - x[2] > SHORT and not (nxt and right - nxt[2] > SHORT and j + 1 < notes_from)
         ends = short and re.search(r"[.?!:’”)\]]\W*$", l) is not None
         # a line set in after a full line that breaks off mid-sentence is not a new paragraph
         if kind != "note" and prev_line and not prev_short and re.search(r"[A-Za-zà-ž,;-]$", prev_line):
@@ -378,6 +367,8 @@ def main():
     structure = {}
     for p, first, n, blocks in STRUCTURE:
         structure.setdefault(p, []).append((first, n, blocks))
+    notes = margin_notes()
+    figure_waiting = []
     out = []
     cur = None      # the open block: [kind, text]
     ended = False   # the last body line ended a paragraph short of the right edge
@@ -401,6 +392,15 @@ def main():
         for first, n, blocks in structure.get(p, []):
             taken.update(range(first, first + n))
             at[first] = blocks
+        taken.update(i for q, i in DROP if q == p)
+        # each marginal note at the first line of text whose foot is below the note's top
+        beside = {}
+        for top, t in notes.get(p, []):
+            i = next((i for i in range(len(lines)) if i not in taken and (p, i) in g and g[p, i][3] > top + 10),
+                     len(lines) - 1)
+            beside.setdefault(i, []).append(t)
+        if p in FIGURES:
+            figure_waiting.append(FIGURES[p])
         if p in HAND_LINES:
             a, b = HAND_LINES[p]
             b = len(lines) if b is None else b
@@ -415,9 +415,21 @@ def main():
                 for b in at[i]:
                     out.extend(hand.get(p, []) if b == "{hand}" else [b])
                 first_on_page = False
+                chapter_opens = any(b.startswith("#") for b in at[i])
+            else:
+                chapter_opens = False
             if i not in rows:
                 continue
             kind, l, x, ind, ends = rows[i]
+            if chapter_opens or (i == 0 and p in (7, 321)):     # the first word in small capitals: THIS, WE, ONE
+                l = re.sub(r"^((?:[IVX]+\. )?)([A-Z])([A-Z]+)\b", lambda m: m[1] + m[2] + m[3].lower(), l)
+            if i in beside:
+                mark = "".join(f"{NOTE_OPEN}{t}{NOTE_CLOSE}" for t in beside[i])
+                if cur and cur[1].endswith("-") and " " in l:   # a word broken at the line end stays whole
+                    w, rest = l.split(" ", 1)
+                    l = f"{w} {mark}{rest}"
+                else:
+                    l = mark + l
             if re.fullmatch(r"[*\s]+", l):
                 flush()
                 out.append("{break}")
@@ -447,11 +459,12 @@ def main():
                 first_on_page = False
                 continue
             # a line beginning in lower case carries on its paragraph, whatever its box says
-            starts = (ind > INDENT or ended or any(p == q and l.startswith(w) for q, w in NEW_PARAGRAPH)) and \
-                not re.match(r"[a-z]", l) and not any(p == q and l.startswith(w) for q, w in CARRY_ON)
+            bare = re.sub(rf"{NOTE_OPEN}[^{NOTE_CLOSE}]*{NOTE_CLOSE}", "", l)      # the line without its notes
+            starts = (ind > INDENT or ended or any(p == q and bare.startswith(w) for q, w in NEW_PARAGRAPH)) and \
+                not re.match(r"[a-z]", bare) and not any(p == q and bare.startswith(w) for q, w in CARRY_ON)
             ended = ends
             block = "small" if kind == "small" else "body"
-            if cur and cur[0] != "note" and re.match(r"[a-z]", l):     # a lower-case line carries on the open block
+            if cur and cur[0] != "note" and re.match(r"[a-z]", bare):  # a lower-case line carries on the open block
                 block = "small" if cur[0] in ("small", "smallcont") else "body"
             if cur and cur[0] in ("body", "cont") and block == "body" and not starts:
                 cur[1] = join_lines(cur[1], l, words)
@@ -461,6 +474,9 @@ def main():
                 prev = next((o for o in reversed(out) if o.strip() and "<!--" not in o and not re.match(r"\[\S+\] ", o)), "")
                 cont = first_on_page and not starts and prev and not prev.startswith(("#", "{", "|"))
                 flush()
+                if figure_waiting and not cont:             # a figure, after the paragraph in which it stands
+                    out.extend(f"{{figure {n}}}" for n in figure_waiting)
+                    figure_waiting.clear()
                 if block == "body":
                     cur = ["cont" if cont else "body", l]
                 else:

@@ -2,7 +2,7 @@
 """Typeset the Anamnesis Edition as a PDF: a 6 × 9 inch book with page numbers, running heads, a contents page with
 page numbers, and every footnote and index link working inside the PDF.
 
-    python3 scripts/build_pdf.py      # reads the built EPUB, writes build/The Idea of the Holy.pdf
+    python3 scripts/build_pdf.py      # reads the built EPUB, writes build/Matter and Memory.pdf
 
 Needs WeasyPrint (brew install weasyprint). It reads the EPUB rather than the OCR, so the PDF always matches the
 EPUB: run scripts/build_epub.py first.
@@ -16,8 +16,8 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EPUB = ROOT / "build" / "The Idea of the Holy.epub"
-OUT = ROOT / "build" / "The Idea of the Holy.pdf"
+EPUB = ROOT / "build" / "Matter and Memory.epub"
+OUT = ROOT / "build" / "Matter and Memory.pdf"
 
 PRINT_CSS = """
 @page {
@@ -49,6 +49,9 @@ h2, h3, h4 { bookmark-level: none; }
 .toc-list a { text-decoration: none; }
 .toc-list li { list-style: none; }
 .toc-pg { display: none; }
+.toc-sub a::after { content: ", " target-counter(attr(href), page); }
+.toc-orig { display: none; }
+.toc-sub { text-align: left; overflow-wrap: normal; word-break: normal; hyphens: manual; }
 
 .figure { page-break-inside: avoid; }
 .figure img { max-width: 100%; max-height: 6.2in; }
@@ -106,8 +109,8 @@ def main():
     css = (oebps / "style.css").read_text(encoding="utf-8")
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/>
-<title>The Idea of the Holy</title>
-<meta name="author" content="Rudolf Otto"/>
+<title>Matter and Memory</title>
+<meta name="author" content="Henri Bergson"/>
 <meta name="description" content="Third impression, revised with additions (1925), Anamnesis Edition"/>
 <style>{css}</style><style>{PRINT_CSS}</style></head>
 <body>

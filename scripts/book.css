@@ -274,6 +274,28 @@ p.figure-caption {
   line-height: 1.4;
   margin: 0;
 }
+/* The book's figures are line drawings: no frame */
+div.figure.line-drawing p.figure-img img {
+  border: none;
+}
+/* The marginal notes, which the book prints in small bold type beside the text: each set before the paragraph it
+   stands beside */
+p.gloss {
+  text-indent: 0;
+  text-align: left;
+  font-size: 0.78em;
+  font-weight: bold;
+  line-height: 1.35;
+  color: #5b4a2e;
+  margin: 1em 0 0.35em 0;
+  padding-left: 0.6em;
+  border-left: 2px solid #c9bea8;
+  page-break-after: avoid;
+  break-after: avoid;
+}
+p.gloss + p.gloss {
+  margin-top: 0.25em;
+}
 /* Figures at their printed size: side by side in a row, or at the right of the text, which runs round them */
 div.figure-row {
   text-align: center;

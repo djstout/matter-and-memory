@@ -127,7 +127,7 @@ def page_phrases(pdf, text):
 def phrase_rx(phrase):
     # a word the hOCR reads whole may be hyphenated in the text (Table-Talk)
     parts = ["-?".join(re.escape(c) for c in p) if "-" not in p else re.escape(p) for p in phrase.split(" ")]
-    return re.compile(r"(?<![\w*])" + r"(?:\s+|\s*\[\^\d+\]\s*)".join(parts) + r"(?![\w*])")
+    return re.compile(r"(?<![\w*])" + r"(?:\s+|\s*\[\^\d+\]\s*|\s*⟦[^⟧]*⟧\s*)".join(parts) + r"(?![\w*])")
 
 
 class _Span:
@@ -227,6 +227,27 @@ def main():
     text = re.sub(r"\*([^*\n]*‘[^’*\n]*)\*’", r"*\1’*", text)
     text = re.sub(r"\*(op\. cit|loc\. cit)\*\.", r"*\1.*", text)      # the stop of op. cit. is italic too
     text = re.sub(r"\b(idea|feeling) x\b", r"\1 *x*", text)       # the letters of Chapter VII's law, italic as y is
+    # a marginal note (⟦…⟧) standing within an italic phrase is not italic: close the phrase before it, open it after
+    def split_at_notes(line):
+        out, italic, i = [], False, 0
+        while i < len(line):
+            c = line[i]
+            if c == "⟦":
+                j = line.index("⟧", i) + 1
+                note = line[i:j]
+                if italic:
+                    out[-1] = out[-1].rstrip() if out and out[-1] == " " else out[-1] if out else ""
+                    out.append("* " + note + "*")
+                else:
+                    out.append(note)
+                i = j
+                continue
+            if c == "*":
+                italic = not italic
+            out.append(c)
+            i += 1
+        return re.sub(r"\* (⟦[^⟧]*⟧)\*\s+", r"* \1*", "".join(out))
+    text = "\n".join(split_at_notes(l) if "⟦" in l else l for l in text.split("\n"))
     OUT.write_text(text, encoding="utf-8")
     LIST.write_text("# Italics found on the scan\n\nBy scripts/find_italics.py from the slant of each word. Mark a wrong "
                     "row `drop`, add a missed phrase as `keep`.\n\n| PDF | phrase | found | mark |\n|---|---|---|---|\n"

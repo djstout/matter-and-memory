@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Build the Anamnesis Edition EPUB of *The Idea of the Holy* (Rudolf Otto, translated by John W. Harvey; Humphrey
-Milford, Oxford University Press, London, third impression, revised with additions, 1925).
+"""Build the Anamnesis Edition EPUB of *Matter and Memory* (Henri Bergson, authorized translation by Nancy Margaret
+Paul and W. Scott Palmer; Swan Sonnenschein & Co., London, and The Macmillan Co., New York, 1911).
 
-    python3 scripts/build_epub.py      # writes build/The Idea of the Holy.epub
+    python3 scripts/build_epub.py      # writes build/Matter and Memory.epub
 
 Sources, all made from free readings of the scan and settled on the scan itself (docs/plan.md):
   proofreading/text-final.md   the text, page by page (scripts/layout.py, notes.py, find_italics.py); its markup is
-                               described in scripts/layout.py
+                               described in scripts/layout.py; ⟦…⟧ is a marginal note, where it stands beside the text
   proofreading/index.md        the index, line by line (when it is ready)
   proofreading/about.html      the note on the text
+  artwork/figure-N.jpg         the five figures, cut from the scan
 
-Page numbers: the `<!-- Page N -->` markers are pages of the scan PDF. The printed page is N - 24 from Chapter I
-(scan 25, p. 1) to the end of the index (scan 261, p. 237); the title to the Translator's Note (scans 5-24) are
-pp. i-xx.
+Page numbers: the `<!-- Page N -->` markers are pages of the scan PDF. The printed page is N - 22 from Chapter I
+(scan 23, p. 1) to the end of the index (scan 361, p. 339); the title to the Contents (scans 3-22) are pp. i-xx.
 """
 import html
 import re
@@ -32,24 +32,25 @@ INDEX_MD = ROOT / "proofreading" / "index.md"
 ABOUT = ROOT / "proofreading" / "about.html"
 COVER = ROOT / "artwork" / "cover.jpg"
 CSS = Path(__file__).resolve().parent / "book.css"
-OUT = ROOT / "build" / "The Idea of the Holy.epub"
-BOOK_ID = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "reader-edition/the-idea-of-the-holy/1923"))
+OUT = ROOT / "build" / "Matter and Memory.epub"
+BOOK_ID = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "reader-edition/matter-and-memory/1911"))
 
 # The Anamnesis Edition: its number (raise it for each release) and who prepared it
 EDITION, EDITION_YEAR, EDITOR = "1.0", "2026", "Daniel Stout II"
-REPO = "https://github.com/djstout/the-idea-of-the-holy"
-SCAN = "https://archive.org/details/ideaofholy0000rudo_t8y9"
+REPO = "https://github.com/djstout/matter-and-memory"
+SCAN = "https://archive.org/details/mattermemor00berg"
 
 ROMAN = ["", "i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "xvi",
          "xvii", "xviii", "xix", "xx"]
-INDEX_PAGES = range(259, 262)
+INDEX_PAGES = range(355, 362)
+FIGURES = ROOT / "artwork"
 
 
 def page_label(pdf):
-    if 5 <= pdf <= 24:
-        return ROMAN[pdf - 4]
-    if 25 <= pdf <= 261:
-        return str(pdf - 24)
+    if 3 <= pdf <= 22:
+        return ROMAN[pdf - 2]
+    if 23 <= pdf <= 361:
+        return str(pdf - 22)
     return None
 
 
@@ -58,20 +59,43 @@ def roman_value(r):
     return sum(-v[a] if i + 1 < len(r) and v[a] < v[r[i + 1]] else v[a] for i, a in enumerate(r))
 
 
-# The Contents as printed (pp. v-vi): the page each piece begins on. The build checks the text against it.
+# The Contents as printed (pp. xix-xx): the page each piece begins on. The build checks the text against it. (The
+# Translators' Note, p. v, is not in it.)
 CONTENTS = {
-    ("front", "Foreword by the Author"): "vii", ("front", "Translator’s Preface"): "ix",
-    ("front", "Translator’s Note to the Third Impression"): "xx",
-    **{("chapter", n): p for n, p in zip(
-        "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI".split(),
-        [1, 5, 8, 12, 25, 31, 42, 52, 62, 74, 85, 97, 113, 116, 121, 136, 140, 147, 159, 166, 179])},
-    **{("appendix", n): p for n, p in zip(
-        "I II III IV V VI VII VIII IX X XI XII".split(), [183, 191, 194, 198, 201, 209, 212, 216, 221, 222, 226, 233])},
+    ("front", "Translators’ Note"): "v", ("front", "Introduction"): "vii",
+    **{("chapter", n): p for n, p in zip("I II III IV".split(), [1, 86, 170, 233])},
+    ("conclusion", None): 299,
 }
-SECTION_PAGES = {"1. The Element of Awefulness": 13, "2. The element of ‘Overpoweringness’ (‘majestas’)": 20,
-                 "3. The Element of ‘Energy’ or Urgency": 23, "4. The ‘Wholly Other’": 25,
-                 "The Law of the Association of Feelings": 43, "Schematization": 46, "1. Direct Means": 62,
-                 "2. Indirect Means": 64, "3. Means by which the Numinous is expressed in Art": 68}
+# Each chapter's topics as the Contents give them, with the page each begins on: linked from the contents
+TOPICS = {
+    "I": [("Real action and virtual action", 1), ("Representation", 8), ("Realism and Idealism", 14),
+          ("The choice of images", 17), ("Relation between representation and action", 35),
+          ("The image and reality", 45), ("The image and affective sensation", 51),
+          ("Nature of affective sensation", 55), ("The image, apart from sensation", 59),
+          ("Natural extension of images", 62), ("Pure perception", 69), ("Approach to the problem of matter", 73),
+          ("Memory", 81)],
+    "II": [("The two forms of memory", 86), ("Movements and Recollections", 105), ("Recollections and movements", 118),
+           ("Realization of memories", 145)],
+    "III": [("Pure memory", 170), ("What the present is", 176), ("The unconscious", 181), ("Existence", 189),
+            ("Relation of past and present", 191), ("Memory and general ideas", 201), ("The Association of Ideas", 212),
+            ("The plane of action and the plane of dream", 217), ("The different planes of consciousness", 220),
+            ("Attention to life", 225), ("Mental equilibrium", 227), ("The Office of the body", 231)],
+    "IV": [("The problem of dualism", 233), ("Description of the Method", 238), ("Indivisibility of movement", 246),
+           ("Real movement", 254), ("Perception and matter", 259), ("Duration and tension", 267),
+           ("Extensity and extension", 277), ("Soul and body", 291)],
+}
+# Each figure's width as a share of the text's, as printed (the column is about 1,900 pixels of the scan)
+FIGURE_WIDTH = {1: 43, 2: 56, 3: 52, 4: 39, 5: 52}
+FIGURE_ALT = {
+    1: "Fig. 1: the object O with the circles A, B, C, D drawn about it, each wider than the last, and below it the "
+       "dotted circles B′, C′, D′",
+    2: "Fig. 2: a straight line ABOCD, its segments marked Pure memory, Memory image and Perception, crossed at O by a "
+       "dotted vertical line from M to P",
+    3: "Fig. 3: a horizontal line AB, with arrows pointing outwards along it, met at I by a vertical line CI with an "
+       "arrow pointing down",
+    4: "Fig. 4: an inverted cone with its base AB above and its point S resting on a plane P",
+    5: "Fig. 5: an inverted cone, base AB, point S resting on the plane P, cut across by the sections A′B′ and A″B″",
+}
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -140,8 +164,7 @@ USED = []
 ALL_NOTES = {}    # n: (text, pdf); each section takes those it refers to
 
 
-FRONT_FILES = {"Foreword by the Author": "foreword.xhtml", "Translator’s Preface": "preface.xhtml",
-               "Translator’s Note to the Third Impression": "third-impression.xhtml"}
+FRONT_FILES = {"Translators’ Note": "translators-note.xhtml", "Introduction": "introduction.xhtml"}
 
 
 def load_pages():
@@ -174,6 +197,13 @@ def sections_from_text(pages, words):
             m = re.match(r"# (.+)", line)
             if m:
                 new(Section("front", pdf, title=m.group(1), file=FRONT_FILES[m.group(1)]))
+                continue
+            if line == "## Summary and Conclusion":
+                new(Section("conclusion", pdf, title="Summary and Conclusion", file="conclusion.xhtml"))
+                continue
+            m = re.match(r"\{figure (\d+)\}", line)
+            if m:
+                sec.blocks.append(["figure", mark(), int(m.group(1))])
                 continue
             m = re.match(r"## (Chapter|Appendix) ([IVX]+): (.+)", line)
             if m:
@@ -335,6 +365,13 @@ def epigraph_html(lines, refs=None):
     return '<div class="epigraph">' + "".join(f"<p>{typeset(l, refs)}</p>" for l in lines) + "</div>"
 
 
+def take_glosses(s):
+    """A paragraph's marginal notes (⟦…⟧), taken out of its text: each set before the paragraph as a gloss."""
+    glosses = [f'<p class="gloss">{typeset(g)}</p>' for g in re.findall(r"⟦([^⟧]*)⟧", s)]
+    s = re.sub(r"⟦[^⟧]*⟧", "", s)       # each stands after a space, or opens the paragraph: the text closes up
+    return s, glosses
+
+
 def body_html(sec, notes):
     out = []
     opening = True
@@ -347,8 +384,15 @@ def body_html(sec, notes):
         elif kind == "epigraph":
             out.append(epigraph_html(b[1], notes.ref))
         elif kind == "p":
-            out.append(f'<p class="first">{typeset(b[1], notes.ref)}</p>' if opening else
-                       f"<p>{typeset(b[1], notes.ref)}</p>")
+            text, glosses = take_glosses(b[1])
+            out.extend(glosses)
+            out.append(f'<p class="first">{typeset(text, notes.ref)}</p>' if opening else
+                       f"<p>{typeset(text, notes.ref)}</p>")
+        elif kind == "figure":
+            n = b[2]
+            out.append(f'<div class="figure line-drawing">{typeset(b[1])}<p class="figure-img"><img '
+                       f'src="images/figure-{n}.jpg" style="width: {FIGURE_WIDTH[n]}%" alt="{html.escape(FIGURE_ALT[n])}"/>'
+                       f'</p><p class="figure-caption">Fig. {n}.</p></div>')
         elif kind == "small":
             out.append(f'<p class="small-print">{typeset(b[1], notes.ref)}</p>')
         elif kind == "poem":
@@ -370,14 +414,12 @@ def body_html(sec, notes):
 def doc_title(sec):
     if sec.kind == "chapter":
         return f"Chapter {sec.number}: {plain(sec.title)}"
-    if sec.kind == "appendix":
-        return f"Appendix {sec.number}: {plain(sec.title)}"
     return sec.title
 
 
 def section_doc(sec):
     notes = Notes()
-    kicker = {"chapter": f"Chapter {sec.number}", "appendix": f"Appendix {sec.number}"}.get(sec.kind)
+    kicker = {"chapter": f"Chapter {sec.number}"}.get(sec.kind)
     head = header(typeset(sec.title, notes.ref), kicker, typeset(sec.marks), sec.subtitles, notes.ref)
     if sec.epigraph:
         head += epigraph_html(sec.epigraph, notes.ref)
@@ -425,79 +467,54 @@ def index_doc(page_file):
 
 
 def title_page():
-    return page_doc("The Idea of the Holy", f"""<div class="title-page" epub:type="titlepage">
-  <p class="edition-tag">{pb("i")}1923 · Anamnesis Edition</p>
-  <h1 class="book-title">The Idea of the Holy</h1>
-  <p class="book-subtitle">An Inquiry into the Non-Rational Factor in the Idea of the Divine and its Relation to the
-  Rational</p>
+    return page_doc("Matter and Memory", f"""<div class="title-page" epub:type="titlepage">
+  <p class="edition-tag">{pb("i")}{pb("ii")}{pb("iii")}1911 · Anamnesis Edition</p>
+  <h1 class="book-title">Matter and Memory</h1>
   <hr class="ornament-rule"/>
   <p class="book-by">By</p>
-  <p class="book-author">Rudolf Otto</p>
-  <p class="colophon-small"><i>Professor of Theology in the University of Marburg</i></p>
-  <p class="book-by">Translated by</p>
-  <p class="book-author-sub">John W. Harvey</p>
-  <p class="colophon-small"><i>Lecturer in Philosophy in the University of Birmingham</i></p>
-  <p class="colophon-small">Third Impression, Revised with Additions</p>
-  <p class="colophon-small">Humphrey Milford · Oxford University Press · London · 1925</p>
-  <p class="colophon-small">{pb("ii")}Anamnesis Edition {EDITION} · Prepared by {EDITOR}</p>
+  <p class="book-author">Henri Bergson</p>
+  <p class="colophon-small"><i>Member of the Institute · Professor at the Collège de France</i></p>
+  <p class="book-by">Authorized Translation by</p>
+  <p class="book-author-sub">Nancy Margaret Paul and W. Scott Palmer</p>
+  <p class="colophon-small">Swan Sonnenschein &amp; Co., Lim. · London</p>
+  <p class="colophon-small">The Macmillan Co. · New York · 1911</p>
+  <p class="colophon-small">{pb("iv")}Anamnesis Edition {EDITION} · Prepared by {EDITOR}</p>
 </div>""")
 
 
-def dedication_page():
-    return page_doc("Dedication", f"""<div class="dedication-page">
-  <p class="centre">{pb("iii")}Dedicated to</p>
-  <p class="centre"><span class="sc">Theodor von Häring</span></p>
-</div>""")
-
-
-def epigraph_page():
-    return page_doc("Epigraph", f"""<div class="epigraph-page"><div class="epigraph">
-  <p>{pb("iv")}Das Schaudern ist der Menschheit bestes Teil.<br/>Wie auch die Welt ihm das Gefühl verteuere,<br/>
-  Ergriffen fühlt er tief das Ungeheuere.</p>
-</div></div>""")
-
-
-def sections_of(sec):
-    """The section heads of a chapter, for the contents: (text, page)."""
-    out = []
-    for b in sec.blocks:
-        if b[0] == "section":
-            out.append(plain(b[1]))
-    return out
-
-
-def contents_page(secs, has_index):
+def contents_page(secs, has_index, page_file):
+    """The Contents as printed, each chapter with its topics, each linked to the page it begins on."""
+    def topic(t, pg):
+        return f'<a href="{page_file[str(pg)]}#p{pg}">{html.escape(t)}</a><span class="toc-orig">, {pg}</span>'
     rows = ['<ul class="toc-list">']
     rows += [f'<li><a href="{s.file}">{html.escape(s.title)}</a> <span class="toc-pg">p. {page_label(s.first)}</span>'
              f'</li>' for s in secs if s.kind == "front"]
-    rows.append("</ul>")
-    for kind, heading in (("chapter", "Chapters"), ("appendix", "Appendixes")):
-        rows.append(f'<h2 class="toc-group">{heading}</h2><ul class="toc-list">')
-        for s in secs:
-            if s.kind != kind:
-                continue
-            sub = "".join(f'<br/><span class="toc-sub">{typeset(x)}</span>'
-                          for x in [*map(plain, s.subtitles), *sections_of(s)])
+    rows.append('</ul><h2 class="toc-group">Chapters</h2><ul class="toc-list">')
+    for s in secs:
+        if s.kind == "chapter":
+            sub = "; ".join(topic(t, pg) for t, pg in TOPICS[s.number])
             rows.append(f'<li><a href="{s.file}">{s.number}. {typeset(unmarked(s.title))}</a> '
-                        f'<span class="toc-pg">p. {page_label(s.first)}</span>{sub}</li>')
-        rows.append("</ul>")
-    rows.append('<ul class="toc-list">' + ('<li><a href="index.xhtml">Index</a> <span class="toc-pg">p. 235</span></li>'
-                                           if has_index else "") + "</ul>"
-                '<h2 class="toc-group">Anamnesis Edition</h2><ul class="toc-list">'
+                        f'<span class="toc-pg">p. {page_label(s.first)}</span><br/><span class="toc-sub">{sub}.</span></li>')
+    rows.append('</ul><ul class="toc-list">')
+    rows += [f'<li><a href="{s.file}">{html.escape(s.title)}</a> <span class="toc-pg">p. {page_label(s.first)}</span>'
+             f'</li>' for s in secs if s.kind == "conclusion"]
+    if has_index:
+        rows.append('<li><a href="index.xhtml">Index</a> <span class="toc-pg">p. 333</span></li>')
+    rows.append('</ul><h2 class="toc-group">Anamnesis Edition</h2><ul class="toc-list">'
                 '<li><a href="about.xhtml">About This Edition</a></li></ul>')
     body = "\n".join(rows)
-    body = body.replace('<li>', f'<li>{pb("v")}', 1)
-    body = body.replace('<li><a href="ch17.xhtml">', f'<li>{pb("vi")}<a href="ch17.xhtml">', 1)
+    body = body.replace('<li>', f'<li>{pb("xix")}', 1)
+    body = body.replace('<li><a href="ch04.xhtml">', f'<li>{pb("xx")}<a href="ch04.xhtml">', 1)
     return page_doc("Contents", header("Contents") + body)
 
 
 def nav_doc(secs, page_targets, has_index):
     toc = ['<li><a href="title.xhtml">Title Page</a></li>', '<li><a href="contents.xhtml">Contents</a></li>']
     toc += [f'<li><a href="{s.file}">{html.escape(s.title)}</a></li>' for s in secs if s.kind == "front"]
-    for kind, heading, first in (("chapter", "Chapters", "ch01.xhtml"), ("appendix", "Appendixes", "app01.xhtml")):
-        toc.append(f'<li><a href="{first}">{heading}</a><ol>' + "".join(
-            f'<li><a href="{s.file}">{s.number}. {html.escape(plain(s.title))}</a></li>'
-            for s in secs if s.kind == kind) + "</ol></li>")
+    toc.append('<li><a href="ch01.xhtml">Chapters</a><ol>' + "".join(
+        f'<li><a href="{s.file}">{s.number}. {html.escape(plain(s.title))}</a></li>'
+        for s in secs if s.kind == "chapter") + "</ol></li>")
+    toc += [f'<li><a href="{s.file}">{html.escape(s.title)}</a></li>' for s in secs if s.kind == "conclusion"]
     if has_index:
         toc.append('<li><a href="index.xhtml">Index</a></li>')
     toc.append('<li><a href="about.xhtml">About This Edition</a></li>')
@@ -550,25 +567,29 @@ def opf(files, images):
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="bookid">{BOOK_ID}</dc:identifier>
-<dc:title>The Idea of the Holy</dc:title>
-<dc:creator id="author">Rudolf Otto</dc:creator>
-<dc:contributor id="translator">John W. Harvey</dc:contributor>
-<meta refines="#translator" property="role" scheme="marc:relators">trl</meta>
+<dc:title>Matter and Memory</dc:title>
+<dc:creator id="author">Henri Bergson</dc:creator>
+<dc:contributor id="translator1">Nancy Margaret Paul</dc:contributor>
+<meta refines="#translator1" property="role" scheme="marc:relators">trl</meta>
+<dc:contributor id="translator2">W. Scott Palmer</dc:contributor>
+<meta refines="#translator2" property="role" scheme="marc:relators">trl</meta>
 <dc:contributor id="editor">{EDITOR}</dc:contributor>
 <meta refines="#editor" property="role" scheme="marc:relators">edt</meta>
 <dc:language>en</dc:language>
-<dc:date>1923</dc:date>
+<dc:date>1911</dc:date>
 <dc:publisher>Anamnesis Edition</dc:publisher>
-<dc:description>An Inquiry into the Non-Rational Factor in the Idea of the Divine and its Relation to the Rational. John W. Harvey's translation of Das Heilige, in its third impression, revised with additions (Oxford University Press, 1925), rebuilt from a scan, keeping its page numbers, with its notes linked.</dc:description>
+<dc:description>Henri Bergson's study of the relation of body and mind through memory, in the authorized translation by Nancy Margaret Paul and W. Scott Palmer of Matière et Mémoire (Swan Sonnenschein, London, 1911), with the new Introduction Bergson wrote for it. Rebuilt from a scan, keeping its page numbers, its marginal notes, figures and index, with its footnotes linked.</dc:description>
 <dc:source>{SCAN}</dc:source>
 <meta property="dcterms:modified">{modified}</meta>
 <meta property="schema:accessMode">textual</meta>
+<meta property="schema:accessMode">visual</meta>
 <meta property="schema:accessModeSufficient">textual</meta>
 <meta property="schema:accessibilityFeature">structuralNavigation</meta>
 <meta property="schema:accessibilityFeature">printPageNumbers</meta>
 <meta property="schema:accessibilityHazard">none</meta>
-<meta property="schema:accessibilitySummary">Headings, linked notes, and the printed page numbers.</meta>
-<meta property="pageBreakSource">The Idea of the Holy, Oxford University Press, London, 1925 (third impression)</meta>
+<meta property="schema:accessibilityFeature">alternativeText</meta>
+<meta property="schema:accessibilitySummary">Headings, linked notes, the printed page numbers, and a text description of each of the five figures.</meta>
+<meta property="pageBreakSource">Matter and Memory, Swan Sonnenschein &amp; Co., London, 1911</meta>
 </metadata>
 <manifest>
 {chr(10).join(items)}
@@ -586,16 +607,11 @@ def check_contents(secs):
         key = (s.kind, s.title if s.kind == "front" else s.number)
         if str(CONTENTS.get(key)) != page_label(s.first):
             bad.append(f"{key}: begins p. {page_label(s.first)}, the Contents say {CONTENTS.get(key)}")
-        if s.kind in ("chapter", "appendix"):
-            pdf = s.first
-            for b in s.blocks:
-                for l in re.findall(PB_OPEN + "([^" + PB_CLOSE + "]+)" + PB_CLOSE, b[1] if isinstance(b[1], str)
-                                    else "".join(b[1])):
-                    pdf = int(l) + 24 if l.isdigit() else pdf
-                if b[0] == "section":
-                    head = plain(b[1])
-                    if head in SECTION_PAGES and SECTION_PAGES[head] != pdf - 24:
-                        bad.append(f"{head}: p. {pdf - 24}, the Contents say {SECTION_PAGES[head]}")
+    for s in secs:
+        if s.kind == "chapter":
+            nxt = TOPICS[s.number][0][1]
+            if nxt != int(page_label(s.first)):
+                bad.append(f"Chapter {s.number}: begins p. {page_label(s.first)}, its first topic p. {nxt}")
     if len(secs) != len(CONTENTS):
         bad.append(f"{len(secs)} pieces, the Contents have {len(CONTENTS)}")
     if bad:
@@ -614,40 +630,41 @@ def main():
         docs["cover.xhtml"] = page_doc("Cover", '<div class="cover"><img src="images/cover.jpg" alt="Cover" '
                                        'width="832" height="1248"/></div>')
     docs["title.xhtml"] = title_page()
-    docs["dedication.xhtml"] = dedication_page()
-    docs["epigraph.xhtml"] = epigraph_page()
-    docs["contents.xhtml"] = contents_page(secs, has_index)
+    docs["contents.xhtml"] = ""                      # in its place; written once the pages are known
     for s in secs:
         docs[s.file] = section_doc(s)
+        if "⟦" in docs[s.file] or "⟧" in docs[s.file]:
+            sys.exit(f"{s.file}: a marginal note left in the text")
     nnotes = len(USED)
     if sorted(USED) != sorted(ALL_NOTES) or USED != sorted(USED):
         sys.exit(f"notes without a reference: {sorted(set(ALL_NOTES) - set(USED))}")
     nlinks = 0
+    page_file = {}
+    for f, x in docs.items():
+        for l in re.findall(r'<span class="pb" id="p([^"]+)"', x):
+            page_file[l] = f
+    docs["contents.xhtml"] = contents_page(secs, has_index, page_file)
     if has_index:
-        page_file = {}
-        for f, x in docs.items():
-            for l in re.findall(r'<span class="pb" id="p([^"]+)"', x):
-                page_file[l] = f
         docs["index.xhtml"], nlinks = index_doc(page_file)
     docs["about.xhtml"] = about_page()
 
     page_targets = []
     for f, x in docs.items():
         page_targets += [(l, f) for l in re.findall(r'<span class="pb" id="p([^"]+)"', x)]
-    order = {l: i for i, l in enumerate([*ROMAN[1:], *map(str, range(1, 300))])}
+    order = {l: i for i, l in enumerate([*ROMAN[1:], *map(str, range(1, 341))])}
     page_targets.sort(key=lambda t: order[t[0]])
     labels = [l for l, _ in page_targets]
     if len(set(labels)) != len(labels):
         sys.exit(f"page markers in the book twice: {sorted({l for l in labels if labels.count(l) > 1}, key=order.get)}")
-    expected = [page_label(p) for p in range(5, 262) if p not in layout.SKIP and (has_index or p not in INDEX_PAGES)]
+    expected = [page_label(p) for p in range(3, 362) if p not in layout.SKIP and (has_index or p not in INDEX_PAGES)]
     lost = [l for l in expected if l not in set(labels)]
     if lost:
         sys.exit(f"pages with no marker: {lost}")
     if not has_index:
-        print("No index yet: pp. 235-237 are left out.")
+        print("No index yet: pp. 333-339 are left out.")
 
     files = list(docs)
-    images = ["cover.jpg"] if COVER.exists() else []
+    images = (["cover.jpg"] if COVER.exists() else []) + [f"figure-{n}.jpg" for n in sorted(FIGURE_ALT)]
     OUT.parent.mkdir(exist_ok=True)
     tmp = OUT.with_suffix(".tmp.epub")
     with zipfile.ZipFile(tmp, "w") as z:
@@ -663,7 +680,10 @@ def main():
         for f, d in docs.items():
             z.writestr(f"OEBPS/{f}", d, compress_type=zipfile.ZIP_DEFLATED)
         for img in images:
-            z.write(COVER, f"OEBPS/images/{img}", compress_type=zipfile.ZIP_STORED)
+            src = COVER if img == "cover.jpg" else FIGURES / img
+            if not src.exists():
+                sys.exit(f"no {src.relative_to(ROOT)}")
+            z.write(src, f"OEBPS/images/{img}", compress_type=zipfile.ZIP_STORED)
     tmp.replace(OUT)
     print(f"Built {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1e6:.1f} MB): {len(secs)} sections, "
           f"{nnotes} notes, {len(page_targets)} page markers, {nlinks} index links")

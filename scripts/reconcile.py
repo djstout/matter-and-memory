@@ -105,6 +105,12 @@ def hocr_words(path):
             ws = [((int(a), int(b), int(c), int(d)), html.unescape(t).strip()) for a, b, c, d, t in re.findall(
                 r'class="ocrx_word"[^>]*title="bbox (\d+) (\d+) (\d+) (\d+)[^"]*"[^>]*>([^<]*)<', m.group(2))]
             ws = [w for w in ws if w[1]]
+            line = re.search(r"bbox (\d+) (\d+) (\d+) (\d+)", m.group(1))
+            if ws and line and int(line.group(1)) < ws[0][0][0]:
+                # the first word's box sometimes starts well inside the line's ("tion of" at 380 in a line at 208):
+                # the line's own box has its true left edge
+                (a, b, c, d), w = ws[0]
+                ws[0] = ((int(line.group(1)), b, c, d), w)
             if ws:
                 size = re.search(r"x_size ([\d.]+)", m.group(1))
                 ls.append((float(size.group(1)) if size else 0.0, ws))
@@ -112,12 +118,13 @@ def hocr_words(path):
     return out
 
 
-def body_lines(W, H, ls, regs, pad=0.02):
+def body_lines(W, H, ls, regs, pad=0.02, drop=None):
     """A page's hOCR lines without the words of its marginal notes: [(line text, line bbox, x_size)]. A line beside
     a note is given the left edge it would have without the note, for layout.py."""
     out = []
     for size, ws in ls:
-        keep = [(b, w) for b, w in ws if not margins.inside((b[0] / W, b[1] / H, b[2] / W, b[3] / H), regs, pad)
+        keep = [(b, w) for b, w in ws if not margins.inside((b[0] / W, b[1] / H, b[2] / W, b[3] / H),
+                                                            regs if drop is None else drop, pad)
                 and not (not re.search(r"[A-Za-z0-9]", w) and stray(b[0] / W, (b[1] + b[3]) / 2 / H, regs))]
         if not keep:
             continue
@@ -157,6 +164,14 @@ def found_notes():
     return out
 
 
+def note_boxes(pdf):
+    """The notes' own places, to drop their words by: a note's region (note_regions) runs on over the text cut in
+    beside it, and a line just above or below the note would lose its first words to it."""
+    if pdf in NOTE_PLACES or not NOTES.exists():
+        return note_regions(pdf)
+    return [(y0 - 0.004, y1 + 0.004, x, left) for y0, y1, x, left in found_notes().get(pdf, [])]
+
+
 def note_regions(pdf):
     """Where the marginal notes of a page of the scan stand: each note's own place (scripts/read_notes.py, or
     settled.NOTE_PLACES), stretched over the lines of text cut in beside it (margins.regions, from Vision's lines)."""
@@ -169,9 +184,10 @@ def note_regions(pdf):
     out = []
     for y0, y1, x, left in found_notes().get(pdf, []):
         y0, y1 = y0 - 0.003, y1 + 0.003
-        for a, b, _, _ in bands:
+        top, foot = y0, y1
+        for a, b, _, _ in bands:            # at most a line and a half: a band can run far past the note (pdf 39)
             if a <= y1 and y0 <= b:
-                y0, y1 = min(y0, a), max(y1, b)
+                y0, y1 = max(min(y0, a), top - 0.035), min(max(y1, b), foot + 0.035)
         if out and out[-1][1] >= y0:                              # two notes beside one stretch of cut-in text
             out[-1] = (out[-1][0], max(out[-1][1], y1), out[-1][2], left)
         else:
@@ -184,12 +200,12 @@ def base_words():
     return hocr_words(HOCR)
 
 
-def hocr_pages(path, regions_of=None):
+def hocr_pages(path, regions_of=None, boxes_of=None):
     """hOCR -> {leaf: [(line text, line bbox, x_size)]}, the marginal notes left out."""
     out = {}
     for leaf, (W, H, ls) in hocr_words(path).items():
         regs = regions_of(leaf) if regions_of else hocr_regions(W, H, ls)
-        out[leaf] = body_lines(W, H, ls, regs)
+        out[leaf] = body_lines(W, H, ls, regs, drop=boxes_of(leaf) if boxes_of else None)
     return out
 
 
@@ -197,14 +213,17 @@ def hocr_pages(path, regions_of=None):
 def base_pages():
     def regs(leaf):
         return note_regions(leaf) if leaf in PAGES else hocr_regions(*base_words()[leaf])
-    return hocr_pages(HOCR, regs)
+
+    def boxes(leaf):
+        return note_boxes(leaf) if leaf in PAGES else hocr_regions(*base_words()[leaf])
+    return hocr_pages(HOCR, regs, boxes)
 
 
 def mapped_regions(pdf, W, H, ls):
     """The scan's note regions carried over to another copy's page: its lines are matched to the scan's by their text,
     and the scan's coordinates mapped onto the copy's by a straight-line fit (the copies are cropped and scaled
-    differently)."""
-    regs = note_regions(pdf)
+    differently). The notes' own places (note_boxes): a line just above or below a note keeps its first words."""
+    regs = note_boxes(pdf)
     if not regs:
         return []
     bW, bH, bls = base_words()[pdf]
@@ -283,8 +302,9 @@ def vision_lines(pdf):
     loses its first words, as far as they are the note's and stand left of where the text starts."""
     regs = note_regions(pdf)
     out = []
+    boxes = note_boxes(pdf)
     for b, t in vision_rows(pdf):
-        if margins.inside(b, regs):
+        if margins.inside(b, boxes):
             continue
         cy = (b[1] + b[3]) / 2
         reg = next((r for r in regs if r[0] <= cy <= r[1] and b[0] < r[2] - 0.02 < b[2]), None)
