@@ -794,7 +794,8 @@ div.amulet p.a-feu { margin-left: 0; text-align: center; }
 div.amulet p.a-feu { margin-top: 0.2em; margin-bottom: 0.2em; }
 div.amulet p.a-cross { margin: 0.4em 0; text-align: center; }
 div.amulet p.a-cross.right { text-align: right; }
-div.amulet p.a-cross img { width: 2.6em; }
+div.amulet p.a-cross img { width: 2.6em;
+  height: auto; }
 div.amulet span.a-big { font-size: 1.2em; }
 div.amulet span.a-above { vertical-align: 0.5em; font-size: 0.85em; text-decoration: underline; }
 div.amulet span.a-lead {

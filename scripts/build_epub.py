@@ -22,6 +22,8 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from PIL import Image
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import layout  # noqa: E402
 import text as page_text  # noqa: E402
@@ -36,7 +38,7 @@ OUT = ROOT / "build" / "Matter and Memory.epub"
 BOOK_ID = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "reader-edition/matter-and-memory/1911"))
 
 # The Anamnesis Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.0", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.1", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/matter-and-memory"
 SCAN = "https://archive.org/details/mattermemor00berg"
 
@@ -618,6 +620,20 @@ def check_contents(secs):
         sys.exit("the text is not the Contents:\n  " + "\n  ".join(bad))
 
 
+def with_dimensions(doc):
+    """Give every image its width and height, which KOReader needs to lay out a page before the image loads."""
+    def add(m):
+        tag = m.group(0)
+        src = re.search(r'src="images/([^"]+)"', tag)
+        if " width=" in tag or not src:
+            return tag
+        name = src.group(1)
+        with Image.open(COVER if name == "cover.jpg" else FIGURES / name) as im:
+            w, h = im.size
+        return tag.replace("<img ", f'<img width="{w}" height="{h}" ', 1)
+    return re.sub(r"<img [^>]*>", add, doc)
+
+
 def main():
     raw = page_text.load()
     words = layout.unbroken_words(raw)
@@ -667,6 +683,7 @@ def main():
     images = (["cover.jpg"] if COVER.exists() else []) + [f"figure-{n}.jpg" for n in sorted(FIGURE_ALT)]
     OUT.parent.mkdir(exist_ok=True)
     tmp = OUT.with_suffix(".tmp.epub")
+    docs = {f: with_dimensions(d) for f, d in docs.items()}
     with zipfile.ZipFile(tmp, "w") as z:
         z.writestr(zipfile.ZipInfo("mimetype"), "application/epub+zip", compress_type=zipfile.ZIP_STORED)
         z.writestr("META-INF/container.xml", """<?xml version="1.0" encoding="UTF-8"?>
