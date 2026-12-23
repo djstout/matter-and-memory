@@ -289,7 +289,7 @@ p.gloss {
   color: #5b4a2e;
   margin: 1em 0 0.35em 0;
   padding-left: 0.6em;
-  border-left: 2px solid #c9bea8;
+  border-left: 2px solid #c9b48a;       /* the rule of Cosmic Consciousness's side comments */
   page-break-after: avoid;
   break-after: avoid;
 }
@@ -904,7 +904,7 @@ h3.subheading {
   text-align: center;
 }
 
-/* The Idea of the Holy: the numbered verses of the Bhagavad-Gita (Appendix II), the list of Appendix XII, the
+/* (From The Idea of the Holy, unused here) the numbered verses of the Bhagavad-Gita (Appendix II), the list of Appendix XII, the
    section heads under a chapter in the contents, and verse within a note */
 p.numbered-verse {
   text-indent: -1.8em;
