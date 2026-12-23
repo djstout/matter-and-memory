@@ -48,5 +48,17 @@ PROOFREADING = [
     # the italic l’ read as V, and a figure misread
     (123, "De V aphasie", "De l’aphasie"), (133, "de V attention", "de l’attention"),
     (143, "dans V attention", "dans l’attention"), (121, "véflexe", "réflexe"),
-    (341, "* virtual state ‘which", "‘virtual state’ which"), (143, "6 Psychologie de l’attention", "5 Psychologie de l’attention"),
+    (341, "* virtual state ‘which", "‘virtual state’ which"),
+    # words of a marginal note read into the text beside it
+    (30, "is trifugal nerves", "trifugal nerves"),
+    (39, "of external\nand..\nstimulation", "of external\nstimulation"),
+    (199, "present This is to say", "This is to say"),
+    (241, "at least, a\nextremes,.\npurely", "at least, a\npurely"),
+    (249, "and We were speaking", "We were speaking"),
+    (205, "an un ~", "an un-"),
+    # misprints in the book, corrected (listed in book-errors.md)
+    (351, "ciousness, something akin", "sciousness, something akin"),   # con-ciousness
+    (109, "pendent recollections", "dent recollections"),             # indepen-pendent
+    (155, "It re-", "It"),                                            # It re-reveals
+    (143, "6 Psychologie de l’attention", "5 Psychologie de l’attention"),
 ]

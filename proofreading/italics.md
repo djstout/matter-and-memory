@@ -133,7 +133,7 @@ By scripts/find_italics.py from the slant of each word. Mark a wrong row `drop`,
 | 105 | absent |  |  |
 | 109 | The past survives under two distinct forms |  |  |
 | 109 | first, in motor mechanisms |  |  |
-| 109 | secondly, in indepenpendent recollections |  |  |
+| 109 | secondly, in independent recollections |  |  |
 | 109 | The recognition of a present object is effected by movements when it proceeds from the object, by representations when it issues from the subject |  |  |
 | 110 | pass, by imperceptible stages, from recollections strung out along the course of time to the movements which indicate their nascent or possible action in space |  |  |
 | 110 | Lesions of the brain may affect these movements, but not these recollections |  |  |
@@ -443,7 +443,7 @@ By scripts/find_italics.py from the slant of each word. Mark a wrong row `drop`,
 | 203 | active |  |  |
 | 204 | de jure |  |  |
 | 204 | de facto |  |  |
-| 205 | un ~ conscious representation |  |  |
+| 205 | representation |  |  |
 | 205 | existence outside of consciousness |  |  |
 | 206 | things |  |  |
 | 206 | states |  |  |

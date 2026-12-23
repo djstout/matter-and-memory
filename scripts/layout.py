@@ -85,12 +85,13 @@ STRUCTURE = [
 FIGURES = {150: 1, 192: 2, 206: 3, 219: 4, 233: 5}
 DROP = {(192, 16)}
 HAND_LINES = {}
-NOTES_AT = {}
+# Pages whose notes the space above them does not show: PDF page -> the line the notes begin at. Checked on the scan.
+NOTES_AT = {133: 24, 144: 29, 174: 28, 178: 24, 223: 28, 252: 30, 275: 9}
 VERSE_AT = {}
 # Lines that carry on their paragraph though the line above seems to end one, and lines that begin one though their
 # indent reads too small: (PDF page, start of the line). Each checked on the scan.
-CARRY_ON = []
-NEW_PARAGRAPH = []
+CARRY_ON = [(206, "Whence comes")]
+NEW_PARAGRAPH = [(29, "A few cuts")]
 GATHERING_MARK = re.compile(r"[A-Z]{1,2}\s?2?|[A-Z]\s?\d?")
 MARK = r"(?:[*°®•†‡§¶]|\d{1,2})"
 NOTE_START = re.compile(rf"^{MARK}(?:\s+(?=\S)|(?=[A-Z“‘(]))")
@@ -314,9 +315,8 @@ NOTE_LINE = "\u2028"    # a line break within a note (notes are one line each): 
 
 # Words broken at a line end that the dictionary does not know (Latin, German, names), checked on the scan: JOIN
 # are one word, KEEP are hyphenated. proofreading/hyphens.md lists every hyphen kept at a line end.
-JOIN = {"christ-liche", "ge-schaffenheit", "geschöpf-lichkeit", "sid-dhāntā", "wahlverwandtschaf-ten", "affir-mantem",
-        "alie-num", "cogita-tione", "con-spiciuntur", "con-tenderunt", "expel-lentem", "fisher-men", "in-ternus",
-        "incom-prehensibilibus", "morta-lis", "philo-sophorum", "theo-logia", "unaus-wickelbar", "virtu-tem"}
+JOIN = {"aufmerk-samkeit", "aus-drucksbewegungen", "bewegungs-antriebe", "méta-physique", "untersu-chung",
+        "psy-chische"}     # German and French words broken at a line end, joined
 KEEP = set()
 KEPT = []
 HYPHENS = ROOT / "proofreading" / "hyphens.md"
